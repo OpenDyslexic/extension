@@ -23,7 +23,9 @@
 		{
 			"matches": ["http://*/*", "https://*/*", "file:///*/*"],
 			"js": ["scripts/engine.js"],
-			"exclude_globs": ["*://docs.google.com/*"]
+			"exclude_globs": ["*://docs.google.com/*"],
+			"all_frames": true,
+			"match_about_blank": true
 		}
 	],
 	"background": {
