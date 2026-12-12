@@ -51,11 +51,22 @@ function removeFont() {
 	removeBodyClasses();
 }
 
+// An exclusion cascades: a frame is excluded when it, or any ancestor frame, matches.
+function getFrameHosts() {
+	// window.origin is inherited by about:blank and srcdoc frames, unlike location.hostname.
+	// ancestorOrigins is Chrome and Edge only; Firefox cannot see cross-origin ancestors.
+	return [window.origin, ...(window.location.ancestorOrigins ?? [])];
+}
+
+function isFrameExcluded() {
+	return getFrameHosts().some((host) => isExcluded(host, excludedSites));
+}
+
 function updateFontMode(mode, font) {
 	enabled = mode;
 	currentFont = font || 'regular';
 
-	if (enabled && !isExcluded(window.location.hostname, excludedSites)) {
+	if (enabled && !isFrameExcluded()) {
 		applyFont(currentFont);
 	} else {
 		removeFont();
@@ -67,16 +78,20 @@ chrome.storage.local.get(['enabled', 'font', 'excludedSites'], (data) => {
 	updateFontMode(data.enabled || false, data.font || 'regular');
 });
 
-chrome.runtime.onMessage.addListener((message) => {
-	if (message.type === 'updateExcludedSites') {
-		excludedSites = message.excludedSites || [];
+// Every frame (including iframes) follows settings changes straight from storage.
+chrome.storage.onChanged.addListener((changes, areaName) => {
+	if (areaName !== 'local') {
+		return;
 	}
 
-	if (
-		message.type === 'openDyslexicIsOn' ||
-		message.type === 'updateFont' ||
-		message.type === 'updateExcludedSites'
-	) {
-		updateFontMode(message.enabled || false, message.font || 'regular');
+	if (changes.excludedSites) {
+		excludedSites = changes.excludedSites.newValue || [];
+	}
+
+	if (changes.enabled || changes.font || changes.excludedSites) {
+		updateFontMode(
+			changes.enabled ? changes.enabled.newValue : enabled,
+			changes.font ? changes.font.newValue : currentFont
+		);
 	}
 });
