@@ -49,52 +49,18 @@ describe('storage change handling', () => {
 		expect(chrome.tabs.query).not.toHaveBeenCalled();
 	});
 
-	it('sends message to all tabs when enabled changes', async () => {
-		chrome.storage.local.get.mockImplementation((key) =>
-			Promise.resolve({ [key]: undefined })
-		);
-		chrome.tabs.query.mockImplementation((query, callback) => {
-			callback([{ id: 1 }, { id: 2 }]);
-		});
-
-		await storageChangeListener({ enabled: { newValue: true } }, 'local');
-
-		expect(chrome.tabs.query).toHaveBeenCalled();
-	});
-
-	it('sends message to all tabs when font changes', async () => {
-		chrome.storage.local.get.mockImplementation((key) =>
-			Promise.resolve({ [key]: undefined })
-		);
-		chrome.tabs.query.mockImplementation((query, callback) => {
-			callback([{ id: 1 }]);
-		});
-
-		await storageChangeListener({ font: { newValue: 'bold' } }, 'local');
-
-		expect(chrome.tabs.query).toHaveBeenCalled();
-	});
-
-	it('sends message to all tabs when excluded sites change', async () => {
-		chrome.storage.local.get.mockImplementation((key) =>
-			Promise.resolve({ [key]: undefined })
-		);
-		chrome.tabs.query.mockImplementation((query, callback) => {
-			callback([{ id: 1 }]);
-		});
-
+	it('does not message tabs; content scripts follow storage directly', async () => {
 		await storageChangeListener(
-			{ excludedSites: { newValue: ['example.com'] } },
+			{
+				enabled: { newValue: true },
+				font: { newValue: 'bold' },
+				excludedSites: { newValue: ['example.com'] }
+			},
 			'local'
 		);
 
-		expect(chrome.tabs.sendMessage).toHaveBeenCalledWith(
-			1,
-			expect.objectContaining({
-				type: 'updateExcludedSites',
-				excludedSites: ['example.com']
-			})
-		);
+		expect(chrome.tabs.query).not.toHaveBeenCalled();
+		expect(chrome.tabs.sendMessage).not.toHaveBeenCalled();
 	});
 
 	it('updates badge when enabled changes', async () => {

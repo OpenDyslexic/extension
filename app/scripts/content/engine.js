@@ -67,16 +67,20 @@ chrome.storage.local.get(['enabled', 'font', 'excludedSites'], (data) => {
 	updateFontMode(data.enabled || false, data.font || 'regular');
 });
 
-chrome.runtime.onMessage.addListener((message) => {
-	if (message.type === 'updateExcludedSites') {
-		excludedSites = message.excludedSites || [];
+// Every frame (including iframes) follows settings changes straight from storage.
+chrome.storage.onChanged.addListener((changes, areaName) => {
+	if (areaName !== 'local') {
+		return;
 	}
 
-	if (
-		message.type === 'openDyslexicIsOn' ||
-		message.type === 'updateFont' ||
-		message.type === 'updateExcludedSites'
-	) {
-		updateFontMode(message.enabled || false, message.font || 'regular');
+	if (changes.excludedSites) {
+		excludedSites = changes.excludedSites.newValue || [];
+	}
+
+	if (changes.enabled || changes.font || changes.excludedSites) {
+		updateFontMode(
+			changes.enabled ? changes.enabled.newValue : enabled,
+			changes.font ? changes.font.newValue : currentFont
+		);
 	}
 });
