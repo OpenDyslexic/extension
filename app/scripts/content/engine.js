@@ -51,11 +51,22 @@ function removeFont() {
 	removeBodyClasses();
 }
 
+// An exclusion cascades: a frame is excluded when it, or any ancestor frame, matches.
+function getFrameHosts() {
+	// window.origin is inherited by about:blank and srcdoc frames, unlike location.hostname.
+	// ancestorOrigins is Chrome and Edge only; Firefox cannot see cross-origin ancestors.
+	return [window.origin, ...(window.location.ancestorOrigins ?? [])];
+}
+
+function isFrameExcluded() {
+	return getFrameHosts().some((host) => isExcluded(host, excludedSites));
+}
+
 function updateFontMode(mode, font) {
 	enabled = mode;
 	currentFont = font || 'regular';
 
-	if (enabled && !isExcluded(window.location.hostname, excludedSites)) {
+	if (enabled && !isFrameExcluded()) {
 		applyFont(currentFont);
 	} else {
 		removeFont();

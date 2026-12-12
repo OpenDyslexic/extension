@@ -184,6 +184,40 @@ describe('excluded sites', () => {
 		expect(document.body.className).toBe('');
 	});
 
+	describe('inside nested frames', () => {
+		const setAncestors = (origins) =>
+			Object.defineProperty(window.location, 'ancestorOrigins', {
+				value: origins,
+				configurable: true
+			});
+		afterEach(() => delete window.location.ancestorOrigins);
+
+		const enableWith = (excludedSites) =>
+			storageChangeListener(
+				{
+					enabled: { newValue: true },
+					font: { newValue: 'regular' },
+					excludedSites: { newValue: excludedSites }
+				},
+				'local'
+			);
+
+		it('is excluded when any ancestor origin is excluded', () => {
+			setAncestors([
+				'https://ads.other.com',
+				'https://blocked.example.com'
+			]);
+			enableWith(['example.com']);
+			expect(document.getElementById(FONT_ID)).toBeNull();
+		});
+
+		it('is not excluded when no ancestor matches', () => {
+			setAncestors(['https://ads.other.com']);
+			enableWith(['example.com']);
+			expect(document.getElementById(FONT_ID)).not.toBeNull();
+		});
+	});
+
 	it('applies the font when the host is not excluded', () => {
 		storageChangeListener(
 			{
