@@ -1,5 +1,9 @@
 import stylesheet from '@styles/core/opendyslexic.css?raw';
-import { isExcluded } from '@scripts/content/utils.js';
+import {
+	EXCLUSION_KEYS,
+	isExcluded,
+	resolveExclusions
+} from '@scripts/content/utils.js';
 import { protectGlyphs } from './glyphs';
 import { extension, watchSettings } from '@scripts/settings';
 
@@ -8,11 +12,13 @@ let style;
 let mode = null;
 let stopProtecting;
 
-function render({ enabled, font, excludedSites }) {
+function render(settings) {
+	const { enabled, font } = settings;
 	const body = document.body;
 	if (!body || !document.head) return;
 	const active =
-		enabled === true && !isExcluded(location.hostname, excludedSites);
+		enabled === true &&
+		!isExcluded(location.hostname, resolveExclusions(settings));
 	const next = active
 		? ['bold', 'italic'].includes(font)
 			? font
@@ -51,10 +57,8 @@ function render({ enabled, font, excludedSites }) {
 	body.classList.add(PREFIX + mode);
 }
 
-// Docs calculates caret positions using its own font metrics (#24).
-if (location.hostname.replace(/\.$/, '') !== 'docs.google.com') {
-	watchSettings(['enabled', 'font', 'excludedSites'], render);
-	extension.runtime.onMessage.addListener((message, sender, respond) => {
-		if (message?.type === 'currentHost') respond(location.hostname);
-	});
-}
+// Excluded pages still observe list edits so they can react without a reload.
+watchSettings(['enabled', 'font', ...EXCLUSION_KEYS], render);
+extension.runtime.onMessage.addListener((message, sender, respond) => {
+	if (message?.type === 'currentHost') respond(location.hostname);
+});

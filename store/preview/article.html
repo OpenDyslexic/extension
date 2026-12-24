@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+	<meta charset="utf-8" />
+	<title>Sample reading pages</title>
+	<style>
+		* {
+			box-sizing: border-box;
+		}
+		body {
+			margin: 0;
+			font-family: system-ui, sans-serif;
+			color: #132f30;
+			background: #fffbf2;
+		}
+		section {
+			display: none;
+			padding: 35px;
+		}
+		section:target {
+			display: block;
+		}
+		h2 {
+			font-size: 34px;
+			line-height: 1.34;
+			margin: 16px 0 18px;
+		}
+		p {
+			font-size: 21px;
+			line-height: 1.58;
+			margin: 0 0 18px;
+		}
+		img {
+			width: 100%;
+			display: block;
+			object-fit: cover;
+			object-position: left;
+		}
+		#lake {
+			padding: 0;
+		}
+		#lake img {
+			height: 360px;
+		}
+		#lake article {
+			padding: 32px;
+		}
+		#type {
+			height: 100vh;
+			background: #f5f1fc;
+			color: #29254f;
+		}
+		#type strong {
+			font-size: 21px;
+		}
+		.specimen {
+			display: grid;
+			grid-template-columns: repeat(3, 1fr);
+			gap: 16px;
+			margin-top: 32px;
+		}
+		.specimen span {
+			display: grid;
+			height: 190px;
+			place-items: center;
+			font-size: 76px;
+			background: #ddd4ff;
+			border-radius: 16px;
+		}
+		.specimen span:nth-child(3n + 2) {
+			color: #663113;
+			background: #ffd8bb;
+		}
+		.specimen span:nth-child(3n) {
+			color: #143e37;
+			background: #b7e6d6;
+		}
+		#news {
+			background: white;
+			height: 100vh;
+			font-family: Georgia, serif;
+			padding: 30px 44px;
+		}
+		#news header {
+			font-size: 44px;
+			font-weight: bold;
+			letter-spacing: -1px;
+			padding-bottom: 12px;
+			border-bottom: 4px double #333;
+		}
+		#news img {
+			margin-top: 22px;
+			height: 172px;
+		}
+		#news p {
+			width: 610px;
+			line-height: 1.45;
+		}
+		#news h2 {
+			margin: 14px 0 8px;
+		}
+	</style>
+	<section id="lake">
+		<img src="/mountains.svg" alt="Sunrise over a lake" />
+		<article>
+			<strong>Field Notes</strong>
+			<h2>Morning at the lake</h2>
+			<p
+				>The trail starts under the pines. Just past the bend, the trees
+				open up and the lake comes into view.</p
+			>
+			<p>Across the water, sunlight touches the highest peaks.</p>
+		</article>
+	</section>
+	<section id="type">
+		<strong>Type Studies</strong>
+		<h2>Meet OpenDyslexic</h2>
+		<div class="specimen"
+			><span>Aa</span><span>Bb</span><span>Cc</span><span>Dd</span
+			><span>Ee</span><span>Ff</span></div
+		>
+	</section>
+	<section id="news">
+		<header>The Weekend Journal</header>
+		<img src="/mountains.svg" alt="Mountain landscape" />
+		<h2>Taking the scenic route</h2>
+		<p
+			>A winding path through the mountains offers a new view of the
+			valley at every turn.</p
+		>
+	</section>
+</html>

@@ -37,8 +37,15 @@
 	"googleDocsLabel": {
 		"message": "Tài liệu Google"
 	},
-	"googleDocsTooltip": {
-		"message": "Bật hỗ trợ đầy đủ cho Google Docs."
+	"excludedBy": {
+		"message": "Áp dụng quy tắc loại trừ cho $SITE$.",
+		"description": "Explains why an excluded parent domain still covers Google Docs. $SITE$ is the parent domain.",
+		"placeholders": {
+			"site": {
+				"content": "$1",
+				"example": "google.com"
+			}
+		}
 	},
 	"fontColorSetting": {
 		"message": "Màu sắc"

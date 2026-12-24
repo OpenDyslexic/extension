@@ -32,7 +32,7 @@ This is the standard [browser extension i18n format](https://developer.chrome.co
 
 ### Placeholders
 
-Two messages contain runtime values, written as `$NAME$` in the message:
+The messages `change_font_to_x`, `remove_site_x` and `excludedBy` contain runtime values written as `$NAME$` in the message.
 
 ```json
 {
@@ -108,15 +108,15 @@ node -e "const en=require('./app/_locales/en/messages.json'),t=require('./app/_l
 
 ## 🈳 Locales currently in the repo
 
-58 locales are present:
+The extension has 59 source locales.
 
 ```
 af ar bg bn bs ca cs cy da de el en es et fa fi fil fr ga gu he hi hr hu hy
 id it ja ka kn ko lt lv mk ml mr ms nb nl no pl pt pt-PT ro ru sk sl sq sr
-sv sw te th tr uk vi zh zu
+sv sw te th tr uk vi zh zh_TW zu
 ```
 
-All 58 locales carry the full set of 58 keys, so there are no English fallbacks in the popup. Use this to confirm that stays true after adding a key to `en`:
+After adding a key to `en`, run this check to find missing translations.
 
 ```bash
 node -e "const fs=require('fs'),en=Object.keys(require('./app/_locales/en/messages.json'));let bad=[];for(const l of fs.readdirSync('./app/_locales')){const k=Object.keys(require('./app/_locales/'+l+'/messages.json'));const m=en.filter(x=>!k.includes(x));if(m.length)bad.push(l+' ('+m.length+')')}console.log(bad.length?'Incomplete: '+bad.join(', '):'All locales complete')"
@@ -124,9 +124,9 @@ node -e "const fs=require('fs'),en=Object.keys(require('./app/_locales/en/messag
 
 ### 🔍 Which strings are live
 
-Only **28 of the 58 keys are referenced** by the code or the manifests. The other 30 (`fontColorLabel`, `googleDocsTooltip`, `featureTint`, `reviews`, `websiteLabel` and similar) are leftovers from an earlier version of the popup. They are still translated, but nobody sees them, so don't spend effort polishing them — and check `git grep` before assuming a key is live.
+The popup uses the same `remove_site_x` label for every site. The `excludedBy` message explains when a parent domain such as `google.com` still covers Docs.
 
-The 28 live keys have been reviewed and rewritten across all 58 locales. The 30 dead ones are still raw output from the old automated script and have never been reviewed.
+Some older messages remain in the catalogs. Check the popup, scripts and manifests before changing their meaning.
 
 ### ⚠️ What the old automated translations got wrong
 

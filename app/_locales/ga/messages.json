@@ -37,8 +37,15 @@
 	"googleDocsLabel": {
 		"message": "Google Docs"
 	},
-	"googleDocsTooltip": {
-		"message": "Cumasaigh tacaíocht iomlán Google Docs."
+	"excludedBy": {
+		"message": "Tá an suíomh seo eisiata faoin riail do $SITE$.",
+		"description": "Explains why an excluded parent domain still covers Google Docs. $SITE$ is the parent domain.",
+		"placeholders": {
+			"site": {
+				"content": "$1",
+				"example": "google.com"
+			}
+		}
 	},
 	"fontColorSetting": {
 		"message": "Dath"

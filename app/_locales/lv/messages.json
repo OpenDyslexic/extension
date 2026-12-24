@@ -37,8 +37,15 @@
 	"googleDocsLabel": {
 		"message": "Google dokumenti"
 	},
-	"googleDocsTooltip": {
-		"message": "Iespējot pilnu Google dokumentu atbalstu."
+	"excludedBy": {
+		"message": "Ir spēkā vietnes $SITE$ izņēmums.",
+		"description": "Explains why an excluded parent domain still covers Google Docs. $SITE$ is the parent domain.",
+		"placeholders": {
+			"site": {
+				"content": "$1",
+				"example": "google.com"
+			}
+		}
 	},
 	"fontColorSetting": {
 		"message": "Krāsa"

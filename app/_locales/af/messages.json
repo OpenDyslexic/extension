@@ -37,8 +37,15 @@
 	"googleDocsLabel": {
 		"message": "Google Docs"
 	},
-	"googleDocsTooltip": {
-		"message": "Aktiveer volledige Google Docs-ondersteuning."
+	"excludedBy": {
+		"message": "Uitgesluit deur die reël vir $SITE$.",
+		"description": "Explains why an excluded parent domain still covers Google Docs. $SITE$ is the parent domain.",
+		"placeholders": {
+			"site": {
+				"content": "$1",
+				"example": "google.com"
+			}
+		}
 	},
 	"fontColorSetting": {
 		"message": "Kleur"

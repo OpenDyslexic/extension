@@ -38,6 +38,34 @@ export function isEmpty(value) {
 }
 
 export const MAX_EXCLUDED_SITES = 5;
+export const GOOGLE_DOCS = 'docs.google.com';
+export const EXCLUSION_KEYS = [
+	'excludedSites',
+	'docsExclusionSeeded',
+	'excludeGoogleDocs'
+];
+
+// Old profiles can already have a list (even an empty one). Seed once,
+// then trust the list alone, including an intentional removal of the last site.
+export function resolveExclusions({
+	excludedSites,
+	docsExclusionSeeded,
+	excludeGoogleDocs
+}) {
+	const sites = new Set();
+	if (Array.isArray(excludedSites)) {
+		for (const entry of excludedSites) {
+			const host = normaliseHost(entry);
+			if (host) sites.add(host);
+		}
+	}
+	if (docsExclusionSeeded !== true) {
+		// Respect an explicit opt-out from builds with a separate preference.
+		if (excludeGoogleDocs === false) sites.delete(GOOGLE_DOCS);
+		else sites.add(GOOGLE_DOCS);
+	}
+	return [...sites];
+}
 
 /**
  * Reduce anything the user might paste in - a full URL, a host with a port,

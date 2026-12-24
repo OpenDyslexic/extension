@@ -7,6 +7,7 @@ import {
 	isEdge,
 	isSafari,
 	normaliseHost,
+	resolveExclusions,
 	isExcluded,
 	MAX_EXCLUDED_SITES
 } from '../../app/scripts/content/utils';
@@ -67,6 +68,70 @@ describe('isExcluded', () => {
 	it('skips empty entries in the list', () => {
 		expect(isExcluded('example.com', ['', null, 'example.com'])).toBe(true);
 		expect(isExcluded('example.com', ['', null])).toBe(false);
+	});
+});
+
+describe('Google Docs default exclusion (#24)', () => {
+	const docs = 'docs.google.com';
+	const full = ['a.test', 'b.test', 'c.test', 'd.test', 'e.test'];
+
+	it.each([
+		[undefined, [docs]],
+		[[], [docs]],
+		[['example.org'], ['example.org', docs]],
+		[full, [...full, docs]],
+		[
+			[docs, ...full, 'https://www.DOCS.google.com./edit'],
+			[docs, ...full]
+		],
+		[['google.com'], ['google.com', docs]]
+	])(
+		'seeds once without overwriting existing exclusions for %j',
+		(saved, expected) => {
+			const sites = resolveExclusions({
+				excludedSites: saved && Object.freeze([...saved])
+			});
+			expect(sites).toEqual(expected);
+			expect(
+				resolveExclusions({
+					excludedSites: sites,
+					docsExclusionSeeded: true
+				})
+			).toEqual(expected);
+		}
+	);
+
+	it('honors a removal, even if it leaves an empty list', () => {
+		expect(
+			resolveExclusions({ excludedSites: [], docsExclusionSeeded: true })
+		).toEqual([]);
+		expect(
+			resolveExclusions({
+				excludedSites: full,
+				docsExclusionSeeded: true
+			})
+		).toEqual(full);
+	});
+
+	it('migrates a previous opt-out and ignores the old preference after the user adds Docs again', () => {
+		const settings = {
+			excludedSites: [docs, 'example.org'],
+			excludeGoogleDocs: false
+		};
+		expect(resolveExclusions(settings)).toEqual(['example.org']);
+		expect(
+			resolveExclusions({ ...settings, docsExclusionSeeded: true })
+		).toEqual(settings.excludedSites);
+	});
+
+	it('uses normal hostname boundaries and respects broader exclusions', () => {
+		const list = resolveExclusions({});
+		expect(isExcluded('DOCS.google.com.', list)).toBe(true);
+		expect(isExcluded('sub.docs.google.com', list)).toBe(true);
+		expect(isExcluded('notdocs.google.com', list)).toBe(false);
+		expect(isExcluded('docs.google.com.example.com', list)).toBe(false);
+		expect(isExcluded('mail.google.com', list)).toBe(false);
+		expect(isExcluded(docs, ['google.com'])).toBe(true);
 	});
 });
 

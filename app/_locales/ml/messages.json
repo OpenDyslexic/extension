@@ -37,8 +37,15 @@
 	"googleDocsLabel": {
 		"message": "Google ഡോക്‌സ്"
 	},
-	"googleDocsTooltip": {
-		"message": "പൂർണ്ണമായ Google ഡോക്‌സ് പിന്തുണ പ്രവർത്തനക്ഷമമാക്കുക."
+	"excludedBy": {
+		"message": "$SITE$ ഒഴിവാക്കാനുള്ള നിയമം ഇവിടെയും ബാധകമാണ്.",
+		"description": "Explains why an excluded parent domain still covers Google Docs. $SITE$ is the parent domain.",
+		"placeholders": {
+			"site": {
+				"content": "$1",
+				"example": "google.com"
+			}
+		}
 	},
 	"fontColorSetting": {
 		"message": "നിറം"

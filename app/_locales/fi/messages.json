@@ -37,8 +37,15 @@
 	"googleDocsLabel": {
 		"message": "Google-dokumentit"
 	},
-	"googleDocsTooltip": {
-		"message": "Ota täysi Google-dokumenttien tuki käyttöön."
+	"excludedBy": {
+		"message": "Sivusto kuuluu poikkeukseen $SITE$.",
+		"description": "Explains why an excluded parent domain still covers Google Docs. $SITE$ is the parent domain.",
+		"placeholders": {
+			"site": {
+				"content": "$1",
+				"example": "google.com"
+			}
+		}
 	},
 	"fontColorSetting": {
 		"message": "Väri"

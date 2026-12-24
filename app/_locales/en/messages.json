@@ -1,24 +1,24 @@
 {
 	"appNameEdge": {
 		"message": "OpenDyslexic for Edge",
-		"description": "Read websites in OpenDyslexic and choose which sites keep their own fonts."
+		"description": "Format pages using the OpenDyslexic font and low contrast help."
 	},
 	"appNameFirefox": {
-		"message": "OpenDyslexic for Firefox",
-		"description": "Read websites in OpenDyslexic and choose which sites keep their own fonts."
+		"message": "OpenDyslexic",
+		"description": "Format pages using the OpenDyslexic font and low contrast help."
 	},
 	"appName": {
 		"message": "OpenDyslexic for Chrome",
-		"description": "Read websites in OpenDyslexic and choose which sites keep their own fonts."
+		"description": "Format pages using the OpenDyslexic font and low contrast help."
 	},
 
 	"appTitle": {
 		"message": "OpenDyslexic",
-		"description": "Read websites in OpenDyslexic and choose which sites keep their own fonts."
+		"description": "Format pages using the OpenDyslexic font and low contrast help."
 	},
 	"appDescription": {
-		"message": "Read websites in OpenDyslexic and choose which sites keep their own fonts",
-		"description": "Read websites in OpenDyslexic and choose which sites keep their own fonts"
+		"message": "Format pages using the OpenDyslexic font and low contrast help",
+		"description": "Format pages using the OpenDyslexic font and low contrast help"
 	},
 	"feature_specialized_font_options": {
 		"message": "Font style"
@@ -38,8 +38,15 @@
 	"googleDocsLabel": {
 		"message": "Google Docs"
 	},
-	"googleDocsTooltip": {
-		"message": "Enable full Google Docs support."
+	"excludedBy": {
+		"message": "Excluded by the rule for $SITE$.",
+		"description": "Explains why an excluded parent domain still covers Google Docs. $SITE$ is the parent domain.",
+		"placeholders": {
+			"site": {
+				"content": "$1",
+				"example": "google.com"
+			}
+		}
 	},
 	"fontColorSetting": {
 		"message": "Color"
@@ -70,7 +77,7 @@
 		"message": "Follow OpenDyslexic"
 	},
 	"weAreOnGithub": {
-		"message": "We are on Github"
+		"message": "OpenDyslexic on GitHub"
 	},
 
 	"followDyslexicToolTip": {
@@ -98,7 +105,7 @@
 		"message": "Report bugs on Discord"
 	},
 	"created_by": {
-		"message": "OpenDyslexic was created by Abbie Gonzalez"
+		"message": "Created by Abbie Gonzalez"
 	},
 	"firefox": {
 		"message": "Firefox Version"
@@ -135,7 +142,7 @@
 	},
 
 	"supportToolTip": {
-		"message": "Review this Extension"
+		"message": "Review this extension"
 	},
 	"websiteLabel": {
 		"message": "Website"

@@ -11,14 +11,17 @@ const manifests = Object.fromEntries(
 );
 
 it.each(targets)(
-	'%s uses the same release, font resources, storage and Docs protection (#24)',
+	'%s uses the same release, font resources, storage and configurable Docs exclusion (#24)',
 	(name) => {
 		const manifest = manifests[name];
 		expect(manifest.version).toEqual(manifests.chrome.version);
 		expect(manifest.manifest_version).toBe(3);
 		expect(manifest.permissions).toEqual(['storage']);
 		const [content] = manifest.content_scripts;
-		expect(content.exclude_matches).toContain('*://docs.google.com/*');
+		expect(content.matches).toContain('https://*/*');
+		expect(content.js).toContain('scripts/engine.js');
+		expect(content.exclude_matches ?? []).toEqual([]);
+		expect(content.exclude_globs ?? []).toEqual([]);
 		const [fonts] = manifest.web_accessible_resources;
 		expect(fonts.matches).toEqual(content.matches);
 		expect(fonts.resources).toHaveLength(4);
@@ -124,6 +127,29 @@ it('renders each toolbar and store icon from a single vector source', () => {
 			if (size <= 128)
 				expect(manifest.action.default_icon[size]).toBe(asset);
 		}
+	}
+});
+
+it('keeps the toolbar O black on solid mint with at least 10:1 contrast', () => {
+	const { PNG } = require('pngjs');
+	const { renderIcon } = require('../scripts/icons');
+	for (const size of [16, 32, 128]) {
+		const { data } = PNG.sync.read(renderIcon(size));
+		const pixel = (x, y) => {
+			const offset = (y * size + x) * 4;
+			return [...data.subarray(offset, offset + 4)];
+		};
+		const middle = size / 2;
+		const mint = pixel(middle, middle);
+		expect(mint).toEqual([94, 212, 157, 255]);
+		expect(pixel(0, middle)).toEqual(mint);
+		expect(pixel(size - 1, middle)).toEqual(mint);
+		expect(pixel(middle, (size * 3) / 4)).toEqual([0, 0, 0, 255]);
+		const [red, green, blue] = mint.map(
+			(value) => ((value / 255 + 0.055) / 1.055) ** 2.4
+		);
+		const light = 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+		expect((light + 0.05) / 0.05).toBeGreaterThanOrEqual(10);
 	}
 });
 

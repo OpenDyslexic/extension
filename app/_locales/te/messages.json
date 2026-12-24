@@ -37,8 +37,15 @@
 	"googleDocsLabel": {
 		"message": "Google డాక్స్"
 	},
-	"googleDocsTooltip": {
-		"message": "పూర్తి Google డాక్స్ మద్దతును ప్రారంభించండి."
+	"excludedBy": {
+		"message": "$SITE$ మినహాయింపు నియమం ఇక్కడ కూడా వర్తిస్తుంది.",
+		"description": "Explains why an excluded parent domain still covers Google Docs. $SITE$ is the parent domain.",
+		"placeholders": {
+			"site": {
+				"content": "$1",
+				"example": "google.com"
+			}
+		}
 	},
 	"fontColorSetting": {
 		"message": "రంగు"

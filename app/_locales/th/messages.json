@@ -37,8 +37,15 @@
 	"googleDocsLabel": {
 		"message": "เอกสารของ Google"
 	},
-	"googleDocsTooltip": {
-		"message": "เปิดใช้งานการรองรับ Google Docs เต็มรูปแบบ"
+	"excludedBy": {
+		"message": "กฎการยกเว้นสำหรับ $SITE$ มีผลที่นี่",
+		"description": "Explains why an excluded parent domain still covers Google Docs. $SITE$ is the parent domain.",
+		"placeholders": {
+			"site": {
+				"content": "$1",
+				"example": "google.com"
+			}
+		}
 	},
 	"fontColorSetting": {
 		"message": "สี"

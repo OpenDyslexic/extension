@@ -1,13 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <title>OpenDyslexic</title>
-  <defs>
-    <linearGradient id="emerald" x1="0" y1="0" x2="0.4" y2="1">
-      <stop stop-color="#087857"/>
-      <stop offset="1" stop-color="#034535"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="15" fill="url(#emerald)"/>
-  <!-- The weighted O and its open-book underline are independent shapes. -->
-  <path id="letter" fill="#fff" fill-rule="evenodd" d="M32 7C20 7 13 16 13 30C13 42 19 47 32 47S51 42 51 30C51 16 44 7 32 7Z M32 13C40 13 43 20 43 28C43 35 40 37 32 37S21 35 21 28C21 20 24 13 32 13Z"/>
-  <path id="pages" fill="#8bf3c6" d="M10 47Q22 47 32 52Q42 47 54 47V52Q42 53 32 58Q22 53 10 52Z"/>
+  <rect width="64" height="64" rx="5" fill="#5ed49d"/>
+  <path id="letter" fill="#000" fill-rule="evenodd" d="
+    M32 4C16 4 8 14 8 30C8 50 15 58 32 58S56 50 56 30C56 14 48 4 32 4Z
+    M32 10C42 10 48 20 48 31C48 41 44 45 32 45S16 41 16 31C16 20 22 10 32 10Z"/>
 </svg>

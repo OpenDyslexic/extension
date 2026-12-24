@@ -1,0 +1,40 @@
+🟢 OFFICIAL OPENDYSLEXIC EXTENSION
+
+This is the official browser extension from the OpenDyslexic project. With one click, you can use the original OpenDyslexic typeface, created by Abbie Gonzalez, on the websites you read every day.
+
+🔍 ABOUT
+
+OpenDyslexic is a free, open-source font designed to make reading more comfortable for people with dyslexia.
+
+When a “b” looks like a “d” for a moment, it can interrupt the flow of a sentence. OpenDyslexic gives letters extra weight at the bottom. Think of it as a little bit of gravity that gives each letter a clear base.
+
+The letters also have distinct shapes to help you tell them apart. Reading preferences are personal, so try the font on a page you know and see how it feels.
+
+📖 MAKE IT YOURS
+
+• Turn OpenDyslexic on or off from your browser toolbar.
+• Choose Regular, Bold or Italic.
+• Keep the original fonts on up to five websites you choose. Each entry also covers its subdomains.
+• Change your mind anytime. Your preferences stay in your browser.
+
+The extension includes the font, so you don’t need to download it separately. It can change text on supported web pages. It can’t change text inside images or text drawn on a canvas, like the document text in Google Docs.
+
+📱 STAY CONNECTED
+
+Visit the official website at https://opendyslexic.org
+Find OpenDyslexic on Facebook or follow @OpenDyslexic on X.
+Join the community on Discord through Help and links in the extension.
+
+🛠️ MAINTAINER
+
+A big thank you to Robert James Gabriel for maintaining this extension and for his dedication to accessibility. Explore more of his work at Helperbird.
+https://www.helperbird.com
+
+📝 WHAT’S NEW
+
+Follow the latest changes, explore the source code or report an issue on the official OpenDyslexic GitHub repository.
+https://github.com/OpenDyslexic/extension
+
+❤️ FREE FOR EVERYONE
+
+OpenDyslexic is free to use at home, at school and at work. If it makes reading more comfortable for you, share it with someone who might like it too.

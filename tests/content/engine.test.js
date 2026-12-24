@@ -24,12 +24,14 @@ afterEach(() => {
 	document.head.innerHTML = '';
 });
 
-it('reads all three settings and defaults to disabled', async () => {
+it('reads the font and both exclusion settings and defaults to disabled', async () => {
 	await start();
 	expect(chrome.storage.local.get).toHaveBeenCalledWith([
 		'enabled',
 		'font',
-		'excludedSites'
+		'excludedSites',
+		'docsExclusionSeeded',
+		'excludeGoogleDocs'
 	]);
 	expect(style()).toBeNull();
 	expect(document.body.className).toBe('site');
@@ -84,6 +86,7 @@ it('#100 ignores unrelated, duplicate, and ineffective changes', async () => {
 	const original = style().firstChild;
 	set({ enabled: false }, 'sync');
 	set({ other: 123 });
+	set({ docsExclusionSeeded: true });
 	set({ enabled: true, font: 'regular', excludedSites: ['elsewhere.com'] });
 	expect(style().firstChild).toBe(original);
 	expect(chrome.runtime.getURL).toHaveBeenCalledTimes(1);

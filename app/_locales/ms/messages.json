@@ -37,8 +37,15 @@
 	"googleDocsLabel": {
 		"message": "Dokumen Google"
 	},
-	"googleDocsTooltip": {
-		"message": "Dayakan sokongan penuh Dokumen Google."
+	"excludedBy": {
+		"message": "Dikecualikan oleh peraturan untuk $SITE$.",
+		"description": "Explains why an excluded parent domain still covers Google Docs. $SITE$ is the parent domain.",
+		"placeholders": {
+			"site": {
+				"content": "$1",
+				"example": "google.com"
+			}
+		}
 	},
 	"fontColorSetting": {
 		"message": "warna"

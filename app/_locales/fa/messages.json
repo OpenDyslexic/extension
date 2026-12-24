@@ -37,8 +37,15 @@
 	"googleDocsLabel": {
 		"message": "Google Docs"
 	},
-	"googleDocsTooltip": {
-		"message": "پشتیبانی کامل از Google Docs را فعال کنید."
+	"excludedBy": {
+		"message": "این سایت مشمول استثنای $SITE$ است.",
+		"description": "Explains why an excluded parent domain still covers Google Docs. $SITE$ is the parent domain.",
+		"placeholders": {
+			"site": {
+				"content": "$1",
+				"example": "google.com"
+			}
+		}
 	},
 	"fontColorSetting": {
 		"message": "رنگ"

@@ -1,6 +1,7 @@
 const { test, expect, chromium } = require('@playwright/test');
 const path = require('node:path');
 const fs = require('node:fs');
+const os = require('node:os');
 
 const dist = path.resolve(__dirname, '../../dist');
 const targets = { chromium: 'chrome', webkit: 'safari', firefox: 'firefox' };
@@ -14,6 +15,7 @@ async function load(
 		settings = {},
 		html,
 		hostname = 'example.org',
+		currentHost = 'www.current.test',
 		failure = ''
 	} = {}
 ) {
@@ -30,7 +32,7 @@ async function load(
 		});
 	});
 	await page.addInitScript(
-		({ lang, settings, messages, failure }) => {
+		({ lang, settings, messages, currentHost, failure }) => {
 			const listeners = [];
 			const api = {
 				runtime: {
@@ -39,7 +41,7 @@ async function load(
 				},
 				tabs: {
 					query: async () => [{ id: 1 }],
-					sendMessage: async () => 'www.current.test'
+					sendMessage: async () => currentHost
 				},
 				i18n: {
 					getUILanguage: () => lang,
@@ -68,7 +70,7 @@ async function load(
 			};
 			window.browser = api;
 		},
-		{ lang, settings, messages, failure }
+		{ lang, settings, messages, currentHost, failure }
 	);
 	await page.goto('https://' + hostname + '/');
 	if (html) await page.addScriptTag({ url: '/scripts/engine.js' });
@@ -178,8 +180,10 @@ test('adding the fifth site makes room for the list and removing one restores ke
 	);
 	await expect(page.locator('#count')).toHaveText('5 / 5');
 	await expect(field).toHaveCount(0);
-	await expect(page.getByRole('listitem')).toHaveCount(5);
+	await expect(page.getByRole('listitem')).toHaveCount(6);
 	const remove = page.getByRole('button', { name: 'Remove wikipedia.org' });
+	await remove.focus();
+	await expect(remove).toBeFocused();
 	await expect(remove).toBeInViewport({ ratio: 1 });
 	await audit(page);
 	await remove.press('Enter');
@@ -218,7 +222,7 @@ test('large text, narrow viewport, full list, keyboard recovery and RTL', async 
 	expect(
 		await page.evaluate(() => document.documentElement.scrollWidth)
 	).toBeLessThanOrEqual(320);
-	await page.locator('li button').last().press('Enter');
+	await page.locator('li button').nth(4).press('Enter');
 	await expect(page.getByRole('textbox')).toBeEditable();
 	await expect(page.getByRole('textbox')).toBeFocused();
 	await page.getByRole('link').last().scrollIntoViewIfNeeded();
@@ -229,7 +233,10 @@ for (const failure of ['read', 'write']) {
 	test(
 		'storage ' + failure + ' errors are announced without a false save',
 		async ({ page }) => {
-			await load(page, { failure });
+			await load(page, {
+				failure,
+				settings: { docsExclusionSeeded: true }
+			});
 			const toggle = page.getByRole('switch');
 			if (failure === 'write') await toggle.click();
 			else await expect(toggle).toBeDisabled();
@@ -255,13 +262,60 @@ test('visible controls have 44px hit areas and the switch works in forced colors
 	for (const control of await page
 		.locator('.choice,.switch,#site,button,summary,a')
 		.all()) {
-		const rect = await control.boundingBox();
+		// Measure CSS dimensions directly. Subtracting fractional viewport
+		// coordinates in Firefox can turn 44px into 43.99998px.
+		const rect = await control.evaluate((el) =>
+			el.getBoundingClientRect().toJSON()
+		);
 		expect(rect.width).toBeGreaterThanOrEqual(44);
 		expect(rect.height).toBeGreaterThanOrEqual(44);
 	}
 	await page.getByRole('switch').press('Space');
 	await expect(page.getByRole('switch')).toBeChecked();
 	expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+});
+
+test('Help links show distinct hover, pressed and keyboard focus states', async ({
+	page
+}) => {
+	await load(page);
+	const summary = page.locator('.links summary');
+	await summary.press('Enter');
+	const nav = page.getByRole('navigation', { name: 'Help and links' });
+	const link = nav.getByRole('link').first();
+	await expect(link).toHaveAccessibleName('Report bugs on Discord');
+	await expect(link).toHaveAttribute('target', '_blank');
+	await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+	await expect(link.locator('svg')).toHaveAttribute('aria-hidden', 'true');
+	await page.keyboard.press(
+		test.info().project.name === 'webkit' && process.platform === 'darwin'
+			? 'Alt+Tab'
+			: 'Tab'
+	);
+	await expect(link).toBeFocused();
+	await expect(link).toHaveCSS('outline-style', 'solid');
+	await expect(link).toHaveCSS('background-color', 'rgb(242, 239, 255)');
+	await audit(page);
+	await summary.focus();
+	await link.hover();
+	await expect(link).toHaveCSS('background-color', 'rgb(215, 243, 229)');
+	await expect(link.locator('span')).toHaveCSS(
+		'text-decoration-line',
+		'underline'
+	);
+	// Keep all interaction inside this fixture.
+	await link.evaluate((a) =>
+		a.addEventListener('click', (event) => event.preventDefault())
+	);
+	await page.mouse.down();
+	try {
+		await expect(link).toHaveCSS('background-color', 'rgb(5, 92, 67)');
+		await expect(link).toHaveCSS('color', 'rgb(255, 255, 255)');
+	} finally {
+		await page.mouse.up();
+	}
+	await page.mouse.move(1, 1);
+	await expect(link).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
 });
 
 test('#84 Chinese states use switch terminology', async ({ page }) => {
@@ -357,17 +411,277 @@ test('#100 dense inbox resizes preserve row metrics without rewriting styles or 
 	expect(await page.evaluate(() => window.changes)).toBe(0);
 });
 
-test('#24 Google Docs never changes editor text or caret metrics', async ({
+const docs = 'docs.google.com';
+const removeDocs = (page) =>
+	page.getByRole('button', { name: 'Remove docs.google.com', exact: true });
+
+test('#24 Docs defaults to protected, permits menu styling and restores it without redrawing canvas text', async ({
 	page
 }) => {
 	await load(page, {
-		hostname: 'docs.google.com',
+		hostname: docs,
 		settings: { enabled: true },
-		html: '<div contenteditable>Typing</div>'
+		html: '<button style="font-family:monospace">File</button><canvas></canvas>'
 	});
+	const menu = page.getByRole('button');
+	const canvas = page.locator('canvas');
+	const pixels = await canvas.evaluate((el) => {
+		const ctx = el.getContext('2d');
+		ctx.font = '16px serif';
+		ctx.fillText('Document', 10, 30);
+		return el.toDataURL();
+	});
+	await expect(menu).toHaveCSS('font-family', 'monospace');
 	await page.evaluate(() => browser.storage.local.set({ font: 'bold' }));
 	await expect(page.locator('#opendyslexic-font-styles')).toHaveCount(0);
 	await expect(page.locator('body')).not.toHaveClass(/opendyslexic/);
+	const update = (settings) =>
+		page.evaluate((values) => browser.storage.local.set(values), settings);
+	await update({ docsExclusionSeeded: true, excludedSites: [] });
+	await expect(menu).toHaveCSS('font-family', /OpenDyslexic/);
+	await expect(menu).toHaveCSS('font-weight', '700');
+	expect(await canvas.evaluate((el) => el.toDataURL())).toBe(pixels);
+	await update({ excludedSites: ['google.com'] });
+	await expect(menu).toHaveCSS('font-family', 'monospace');
+	await update({ excludedSites: ['other.net'] });
+	await expect(menu).toHaveCSS('font-family', /OpenDyslexic/);
+	await update({ enabled: false });
+	await expect(menu).toHaveCSS('font-family', 'monospace');
+	await update({ enabled: true });
+	await expect(menu).toHaveCSS('font-family', /OpenDyslexic/);
+	await update({ excludedSites: ['other.net', docs] });
+	await expect(menu).toHaveCSS('font-family', 'monospace');
+	await expect(page.locator('#opendyslexic-font-styles')).toHaveCount(0);
+	expect(await canvas.evaluate((el) => el.toDataURL())).toBe(pixels);
+});
+
+test('#24 keyboard opt-out, duplicate detection and restoring Docs from a URL use zero personal slots', async ({
+	page
+}) => {
+	await load(page, { currentHost: docs });
+	await page.locator('.sites summary').click();
+	const field = page.getByRole('textbox');
+	await expect(page.getByRole('checkbox')).toHaveCount(0);
+	await expect(page.getByRole('listitem')).toHaveCount(1);
+	await expect(page.getByRole('listitem')).toHaveText(docs);
+	await expect(removeDocs(page)).toBeVisible();
+	await expect(page.locator('#count')).toHaveText('0 / 5');
+	expect(await page.evaluate(() => browser.storage.local.get())).toEqual({
+		docsExclusionSeeded: true,
+		excludedSites: [docs]
+	});
+	await expect(field).toHaveValue('');
+	await field.fill('https://www.DOCS.google.com./document/d/example');
+	await field.press('Enter');
+	await expect(page.locator('#problem')).toContainText('already excluded');
+	await removeDocs(page).press('Enter');
+	await expect(removeDocs(page)).toHaveCount(0);
+	await expect(field).toBeFocused();
+	await expect(page.locator('#problem')).toBeEmpty();
+	expect(await page.evaluate(() => browser.storage.local.get())).toEqual({
+		docsExclusionSeeded: true,
+		excludedSites: []
+	});
+	await field.press('Enter');
+	await expect(removeDocs(page)).toBeVisible();
+	await expect(field).toBeFocused();
+	await expect(field).toHaveValue('');
+	await expect(page.locator('#count')).toHaveText('0 / 5');
+	expect(await page.evaluate(() => browser.storage.local.get())).toEqual({
+		docsExclusionSeeded: true,
+		excludedSites: [docs]
+	});
+	await audit(page);
+});
+
+test('#24 existing full lists keep every slot and the broader exclusion remains effective', async ({
+	page
+}) => {
+	const personal = ['google.com', 'a.test', 'b.test', 'c.test', 'd.test'];
+	const saved = [...personal, docs, 'www.docs.google.com.'];
+	await load(page, { settings: { excludedSites: saved } });
+	await page.locator('.sites summary').click();
+	await expect(removeDocs(page)).toHaveCount(1);
+	await expect(page.locator('#count')).toHaveText('5 / 5');
+	await expect(page.locator('li bdi')).toHaveText([...personal, docs]);
+	await expect(page.getByRole('textbox')).toHaveCount(0);
+	await removeDocs(page).click();
+	await expect(page.locator('.docs-parent')).toContainText(
+		'rule for google.com'
+	);
+	expect(await page.evaluate(() => browser.storage.local.get())).toEqual({
+		excludedSites: personal,
+		docsExclusionSeeded: true
+	});
+	await expect(page.getByRole('textbox')).toHaveValue(docs);
+	await expect(page.getByRole('textbox')).not.toBeEditable();
+	await expect(page.getByRole('textbox')).toHaveAccessibleDescription(
+		'5 / 5'
+	);
+	await expect(page.locator('#hint')).toHaveCount(0);
+	await audit(page);
+	await page.getByRole('button', { name: 'Add' }).click();
+	await expect(removeDocs(page)).toHaveCount(1);
+	await expect(page.locator('#count')).toHaveText('5 / 5');
+	await page.getByRole('button', { name: 'Remove google.com' }).click();
+	await expect(page.locator('.docs-parent')).toHaveCount(0);
+	await expect(page.locator('#count')).toHaveText('4 / 5');
+	expect(await page.evaluate(() => browser.storage.local.get())).toEqual({
+		excludedSites: [...personal.slice(1), docs],
+		docsExclusionSeeded: true
+	});
+});
+
+test('#24 a failed initial save leaves the original list and migration marker untouched', async ({
+	page
+}) => {
+	const settings = { excludedSites: ['example.net'], enabled: true };
+	await load(page, { failure: 'write', settings });
+	await expect(page.locator('.storage-error')).toContainText('settings');
+	await expect(page.getByRole('switch')).toBeDisabled();
+	await expect(page.getByRole('status')).toBeEmpty();
+	expect(await page.evaluate(() => browser.storage.local.get())).toEqual(
+		settings
+	);
+});
+
+test('#24 a previous opt-out survives migration and the user can add Docs again', async ({
+	page
+}) => {
+	await load(page, {
+		settings: {
+			excludedSites: [docs, 'example.net'],
+			excludeGoogleDocs: false
+		},
+		currentHost: docs
+	});
+	await page.locator('.sites summary').click();
+	await expect(page.locator('li bdi')).toHaveText(['example.net']);
+	await expect(page.getByRole('textbox')).toHaveValue(docs);
+	await page.getByRole('button', { name: 'Add' }).click();
+	await expect(page.locator('li bdi')).toHaveText(['example.net', docs]);
+	expect(
+		await page.evaluate(() => browser.storage.local.get())
+	).toMatchObject({
+		docsExclusionSeeded: true,
+		excludedSites: ['example.net', docs]
+	});
+});
+
+test('#24 failed opt-out restores the list entry and announces the error', async ({
+	page
+}) => {
+	await load(page, {
+		failure: 'write',
+		settings: { docsExclusionSeeded: true, excludedSites: [docs] }
+	});
+	await page.locator('.sites summary').click();
+	await removeDocs(page).press('Enter');
+	await expect(page.locator('.storage-error')).toContainText('settings');
+	await expect(removeDocs(page)).toBeVisible();
+	await expect(page.getByRole('status')).toBeEmpty();
+});
+
+test('installed Chrome package preserves the Docs choice across a restart and update (#24)', async () => {
+	// Only the temporary copy's version changes. Reuse the same profile and
+	// extension path so Chromium retains the unpacked extension's identity.
+	const root = fs.mkdtempSync(path.join(os.tmpdir(), 'od-docs-'));
+	const directory = path.join(root, 'extension');
+	const profile = path.join(root, 'profile');
+	const legacy = [
+		'example.org',
+		'https://docs.google.com/document/',
+		'b.test'
+	];
+	let context;
+	async function open(seed = false) {
+		context = await chromium.launchPersistentContext(profile, {
+			channel: 'chromium',
+			headless: true,
+			args: [
+				'--disable-extensions-except=' + directory,
+				'--load-extension=' + directory
+			]
+		});
+		const worker =
+			context.serviceWorkers()[0] ||
+			(await context.waitForEvent('serviceworker'));
+		if (seed)
+			await worker.evaluate(
+				(excludedSites) =>
+					chrome.storage.local.set({ enabled: true, excludedSites }),
+				legacy
+			);
+
+		const tab = await context.newPage();
+		await tab.route('https://docs.google.com/**', (route) =>
+			route.fulfill({
+				contentType: 'text/html',
+				body: '<button style="font-family:monospace">File</button><canvas></canvas>'
+			})
+		);
+		await tab.goto('https://docs.google.com/document/d/test');
+		const popup = await context.newPage();
+		await popup.goto(new URL('/index.html', worker.url()).href);
+		await popup.getByRole('switch').waitFor();
+		await expect(popup.getByRole('switch')).toBeChecked();
+		await popup.locator('.sites summary').click();
+		await expect(
+			popup.locator('li bdi').filter({ hasNotText: docs })
+		).toHaveText(['example.org', 'b.test']);
+		return {
+			popup,
+			menu: tab.getByRole('button'),
+			worker
+		};
+	}
+	try {
+		fs.cpSync(path.join(dist, 'chrome'), directory, { recursive: true });
+		const first = await open(true);
+		await expect(removeDocs(first.popup)).toBeVisible();
+		await expect(first.menu).toHaveCSS('font-family', 'monospace');
+		await removeDocs(first.popup).click();
+		await expect(first.menu).toHaveCSS('font-family', /OpenDyslexic/);
+		await context.close();
+
+		const manifestPath = path.join(directory, 'manifest.json');
+		const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+		const [year, month, day, revision = 0] = manifest.version
+			.split('.')
+			.map(Number);
+		manifest.version = [year, month, day, revision + 1].join('.');
+		fs.writeFileSync(manifestPath, JSON.stringify(manifest));
+		const updated = await open();
+		expect(
+			await updated.worker.evaluate(
+				() => chrome.runtime.getManifest().version
+			)
+		).toBe(manifest.version);
+		await expect(removeDocs(updated.popup)).toHaveCount(0);
+		await expect(updated.menu).toHaveCSS('font-family', /OpenDyslexic/);
+		await updated.popup.getByRole('textbox').fill(docs);
+		await updated.popup.getByRole('button', { name: 'Add' }).click();
+		await expect(updated.menu).toHaveCSS('font-family', 'monospace');
+		await context.close();
+
+		const restarted = await open();
+		await expect(removeDocs(restarted.popup)).toBeVisible();
+		await expect(restarted.menu).toHaveCSS('font-family', 'monospace');
+		expect(
+			await restarted.worker.evaluate(() =>
+				chrome.storage.local.get([
+					'docsExclusionSeeded',
+					'excludedSites'
+				])
+			)
+		).toEqual({
+			docsExclusionSeeded: true,
+			excludedSites: ['example.org', 'b.test', docs]
+		});
+	} finally {
+		await context?.close();
+		fs.rmSync(root, { recursive: true, force: true });
+	}
 });
 
 for (const target of ['chrome', 'edge']) {
@@ -444,7 +758,10 @@ for (const target of ['chrome', 'edge']) {
 				await popup.reload();
 				await expect(popup.getByRole('switch')).toBeChecked();
 				await popup.locator('.sites summary').click();
-				await expect(popup.locator('li')).toHaveText(/example.org/);
+				await expect(popup.locator('li bdi')).toHaveText([
+					docs,
+					'example.org'
+				]);
 			} finally {
 				await context.close();
 			}

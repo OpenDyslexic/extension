@@ -167,8 +167,7 @@ legend {
 	border: 1px solid var(--border);
 	border-radius: 0.8rem;
 }
-.choice:hover,
-summary:hover {
+.choice:hover {
 	background: #eff7f3;
 }
 .choice.selected {
@@ -304,9 +303,13 @@ details {
 	background: #f0f6f3;
 	border-radius: 0.625rem;
 }
+.docs-parent {
+	font-weight: 600;
+}
 .remove {
 	display: grid;
 	place-items: center;
+	scroll-margin-block: 0.5rem;
 	flex: none;
 	width: 44px;
 	padding: 0;
@@ -367,15 +370,72 @@ details[open] summary::after {
 .storage-error:empty {
 	margin: 0;
 }
-a {
-	display: block;
+details[open] summary {
+	color: var(--green);
+	background: #edf8f2;
+}
+.links nav {
+	padding: 0.5rem;
+}
+.links hr {
+	border: 0;
+	border-top: 1px solid #d3e3dc;
+	margin: 0.375rem 0.625rem;
+}
+.links a {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.625rem;
 	min-height: 44px;
-	padding-block: 0.625rem;
-	margin-inline: 1.125rem;
+	padding: 0.5rem 0.625rem;
+	border-radius: 0.5rem;
+	font-weight: 500;
+	text-decoration: none;
 	text-underline-offset: 0.2em;
+	scroll-margin-block: 0.5rem;
 	color: var(--green);
 }
+.links a svg {
+	flex: none;
+}
+.links a:dir(rtl) svg {
+	transform: scaleX(-1);
+}
+.links a:focus-visible {
+	outline-offset: -3px;
+	background: #f2efff;
+	color: #3f238b;
+}
+.links a:is(:hover, :focus-visible, :active) span {
+	text-decoration: underline;
+	text-decoration-thickness: 2px;
+}
+details summary:hover,
+.links a:hover {
+	background: #d7f3e5;
+	color: #004331;
+}
+details summary:active,
+.links a:active {
+	background: var(--green);
+	color: white;
+}
+summary:active .symbol {
+	stroke: currentColor;
+}
+summary:active #count {
+	color: inherit;
+}
 @media (forced-colors: active) {
+	.links a span {
+		text-decoration: underline;
+	}
+	.links a:hover,
+	summary:hover {
+		outline: 2px solid Highlight;
+		outline-offset: -3px;
+	}
 	input[type='checkbox'] {
 		appearance: auto;
 		width: 1.6rem;

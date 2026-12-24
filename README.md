@@ -6,9 +6,17 @@
 
 ## 🚀 Introduction
 
-Choose **Regular**, **Bold** or **Italic** to read websites in OpenDyslexic. The toolbar switch controls all supported pages. Open **Excluded sites** to add the current hostname or enter another site. Each of the five entries also covers its subdomains. Settings stay in your browser and the font files are bundled locally.
+Choose **Regular**, **Bold** or **Italic** to read websites in OpenDyslexic. The toolbar switch controls all supported pages. Open **Excluded sites** to add the current hostname or enter another site. Each of your five personal entries also covers its subdomains. Settings stay in your browser and the font files are bundled locally.
 
 <img width="368" src="./store/screenshots/en/popup.png" alt="OpenDyslexic popup with the switch off, Regular selected, and collapsed settings for excluded sites and help">
+
+### Google Docs
+
+The extension starts with `docs.google.com` in **Excluded sites**. This entry uses none of your five personal slots. Use its **Remove** button to let OpenDyslexic style eligible page text, such as menu labels, when the extension is on. Google Docs draws document text on a canvas. The extension cannot directly change the font in that editor.
+
+To restore the exclusion, enter `docs.google.com` and select **Add**. If all five personal slots are full, the field is already filled in for you. A broader exclusion such as `google.com` continues to cover Docs even if you remove the Docs entry.
+
+Your choice survives restarts and updates in the same browser profile. Clearing the extension's local settings resets the default.
 
 ## 🧩 Extensions
 
@@ -55,9 +63,21 @@ Artifacts are under `build/<browser>/<version-with-dashes>/`. Only `npm run clea
 
 ### Edit the icon
 
-[opendyslexic.svg](app/assets/images/icons/opendyslexic.svg) contains the background gradient, weighted letter and open-book underline as separate shapes. Change the SVG and run `npm run icons` to regenerate nine PNG sizes from 16 to 1024 pixels. The iOS host uses a square RGB version for the system icon mask.
+[opendyslexic.svg](app/assets/images/icons/opendyslexic.svg) contains a black weighted O on a solid mint background (`#5ed49d`). The two colors have a contrast ratio of 11.38:1. Change the SVG and run `npm run icons` to regenerate nine PNG sizes from 16 to 1024 pixels. The iOS host uses a square RGB version for the system icon mask.
+
+### Store listing
+
+The [English description](store/descriptions/en.txt) accompanies five 1280 × 800 images each for [Chrome](store/screenshots/en/chrome), [Edge](store/screenshots/en/edge) and [Firefox](store/screenshots/en/firefox). Run `npm run screenshots` after building the extensions with the Playwright browsers available.
+
+Images 1–4 follow the original gallery with an introduction, a comparison of Regular, Bold and Italic, and separate credits for the font creator and extension maintainer. Image 5 is an optional example of excluded sites. The numbered files directly under `store/screenshots/en` mirror the first four Chrome images.
+
+The generator runs offline and places each build’s popup over an illustrated browser frame. Chrome and Edge run in isolated Chromium profiles. The Edge profile uses an Edge user agent. Firefox runs in Playwright Firefox with simulated extension APIs. The landscape, type samples and excluded journal use local pages and each build’s content script.
+
+The four public page backgrounds in [store/preview/pages](store/preview/pages) are shared across browsers. They were captured signed out in Chromium with the Chrome build enabled. Refresh those PNGs separately when the sites change. Use Regular on [OpenDyslexic](https://opendyslexic.org/), [Abbie’s Patreon](https://www.patreon.com/cw/opendyslexic) and [Robert’s site](https://www.robertjamesgabriel.com/), and Bold on the [Coffee & Fun article](https://www.coffeeandfun.com/blog/how-i-would-improve-chrome-web-store/).
 
 ### Regression tests
+
+On the first popup launch after installation or upgrade, the popup saves the normalized `excludedSites` list and a one-time `docsExclusionSeeded` marker together. Until then, content scripts use the same default in memory. Existing personal sites keep their order, repeated hostnames are merged, and an earlier explicit Docs opt-out is respected. Once seeded, the list alone determines which sites are excluded, even when it is empty.
 
 ```sh
 npm test -- --coverage
@@ -76,7 +96,7 @@ Jest exercises settings, startup races, exclusions, localization, icons and rele
 | [#91 Missing icons](https://github.com/OpenDyslexic/extension/issues/91) | Static and dynamically inserted private-use glyphs keep their own fonts. Tests also cover icons, formulas and visible text beneath an aria-hidden ancestor. |
 | [#84 Chinese translations](https://github.com/OpenDyslexic/extension/issues/84) | Switch labels use Simplified and Traditional Chinese terms. All locales have matching keys and placeholders. |
 | [#75 Firefox availability](https://github.com/OpenDyslexic/extension/issues/75) | The manifest keeps the original add-on ID, a nonpersistent event page and a data collection declaration. Public listing status is external to the code. |
-| [#24 Google Docs cursor](https://github.com/OpenDyslexic/extension/issues/24) | The manifests and page script skip docs.google.com to avoid interfering with the editor's caret and layout. |
+| [#24 Google Docs cursor](https://github.com/OpenDyslexic/extension/issues/24) | A simulated Docs page checks default protection, live menu styling after removal, restoration, and unchanged canvas pixels. A separate Chromium profile checks persistence across restarts and a simulated extension update. These checks do not establish the cause of the reported cursor issue. |
 
 ### Accessibility checks
 

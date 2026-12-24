@@ -37,8 +37,15 @@
 	"googleDocsLabel": {
 		"message": "Google Документи"
 	},
-	"googleDocsTooltip": {
-		"message": "Активирайте пълната поддръжка на Google Документи."
+	"excludedBy": {
+		"message": "Сайтът е изключен по правилото за $SITE$.",
+		"description": "Explains why an excluded parent domain still covers Google Docs. $SITE$ is the parent domain.",
+		"placeholders": {
+			"site": {
+				"content": "$1",
+				"example": "google.com"
+			}
+		}
 	},
 	"fontColorSetting": {
 		"message": "Цвят"

@@ -5,6 +5,9 @@
 		normaliseHost,
 		getBrowser,
 		isExcluded,
+		EXCLUSION_KEYS,
+		GOOGLE_DOCS,
+		resolveExclusions,
 		MAX_EXCLUDED_SITES
 	} from './content/utils';
 	import { extension } from './settings';
@@ -15,7 +18,17 @@
 	const enabled = ref(false);
 	const font = ref('regular');
 	const sites = ref([]);
-	const full = computed(() => sites.value.length >= MAX_EXCLUDED_SITES);
+	const hasDocs = computed(() => sites.value.includes(GOOGLE_DOCS));
+	const personalCount = computed(
+		() => sites.value.filter((host) => host !== GOOGLE_DOCS).length
+	);
+	const full = computed(() => personalCount.value >= MAX_EXCLUDED_SITES);
+	const restoreOnly = computed(() => full.value && !hasDocs.value);
+	const docsParent = computed(() =>
+		sites.value.find(
+			(host) => host !== GOOGLE_DOCS && isExcluded(GOOGLE_DOCS, [host])
+		)
+	);
 	const siteSummary = ref(null);
 	const input = ref(null);
 	const site = ref('');
@@ -29,17 +42,20 @@
 			const data = await extension.storage.local.get([
 				'font',
 				'enabled',
-				'excludedSites'
+				...EXCLUSION_KEYS
 			]);
 			enabled.value = data.enabled === true;
 			if (fonts.includes(data.font)) font.value = data.font;
-			if (Array.isArray(data.excludedSites)) {
-				sites.value = [
-					...new Set(
-						data.excludedSites.map(normaliseHost).filter(Boolean)
-					)
-				];
+			const entries = resolveExclusions(data);
+			// Only the popup writes the list. Page scripts use the same defaults
+			// in memory until the first successful save.
+			if (data.docsExclusionSeeded !== true) {
+				await extension.storage.local.set({
+					excludedSites: entries,
+					docsExclusionSeeded: true
+				});
 			}
+			sites.value = entries;
 			ready.value = true;
 		} catch {
 			error.value = t('storageError');
@@ -111,14 +127,16 @@
 	}
 	async function focusSiteControl() {
 		await nextTick();
-		// After the fifth addition the entry field gives way to the limit hint.
+		// When the whole list is full, the entry field gives way to the limit hint.
 		(input.value ?? siteSummary.value)?.focus();
 	}
 
 	async function addSite() {
-		if (full.value) return;
+		if (full.value && !restoreOnly.value) return;
 		clearFeedback();
-		const host = normaliseHost(site.value);
+		const host = restoreOnly.value
+			? GOOGLE_DOCS
+			: normaliseHost(site.value);
 		if (!host || sites.value.includes(host)) {
 			invalid.value = true;
 			error.value = t(host ? 'siteAlreadyExcluded' : 'invalidSite');
@@ -200,7 +218,7 @@
 		<details class="sites" @toggle="suggestSite">
 			<summary
 				ref="siteSummary"
-				:aria-describedby="full ? 'hint' : undefined"
+				:aria-describedby="full && hasDocs ? 'hint' : undefined"
 			>
 				<svg class="symbol" aria-hidden="true" viewBox="0 0 24 24">
 					<circle cx="12" cy="12" r="9" />
@@ -209,15 +227,18 @@
 				</svg>
 				<span id="site-label">{{ t('excludedSites') }}</span>
 				<span id="count" dir="ltr"
-					>{{ sites.length }} / {{ MAX_EXCLUDED_SITES }}</span
+					>{{ personalCount }} / {{ MAX_EXCLUDED_SITES }}</span
 				>
 			</summary>
 			<form @submit.prevent="addSite" novalidate>
-				<p v-if="full" id="hint">{{ t('excludeLimitReached') }}</p>
+				<p v-if="full && hasDocs" id="hint">{{
+					t('excludeLimitReached')
+				}}</p>
 				<div v-else class="entry">
 					<input
 						ref="input"
-						v-model="site"
+						:value="restoreOnly ? GOOGLE_DOCS : site"
+						:readonly="restoreOnly"
 						id="site"
 						type="text"
 						inputmode="url"
@@ -230,7 +251,10 @@
 						aria-labelledby="site-label"
 						:aria-invalid="invalid"
 						:aria-describedby="invalid ? 'problem' : 'count'"
-						@input="clearFeedback"
+						@input="
+							site = $event.target.value;
+							clearFeedback();
+						"
 					/>
 					<button type="submit" :disabled="!ready">{{
 						t('addSite')
@@ -266,6 +290,10 @@
 						</button>
 					</li>
 				</ul>
+				<p v-if="docsParent" class="docs-parent"
+					>{{ t('googleDocsLabel') }} ·
+					{{ t('excludedBy', docsParent) }}</p
+				>
 			</form>
 		</details>
 		<details class="links">
@@ -276,16 +304,33 @@
 						d="M9.4 9a2.65 2.65 0 0 1 5.2.75c0 2.15-2.6 2.15-2.6 4M12 17v.1"
 					/>
 				</svg>
-				<span>{{ t('links') }}</span>
+				<span id="links-label">{{ t('links') }}</span>
 			</summary>
-			<a
-				v-for="link in links"
-				:key="link.text"
-				:href="link.href"
-				target="_blank"
-				rel="noopener noreferrer"
-				>{{ link.text }}</a
-			>
+			<nav aria-labelledby="links-label">
+				<template v-for="link in links" :key="link.href">
+					<hr v-if="link.newGroup" />
+					<a
+						:href="link.href"
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						<span>{{ link.text }}</span>
+						<svg
+							aria-hidden="true"
+							viewBox="0 0 20 20"
+							width="18"
+							height="18"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1.8"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						>
+							<path d="M5 15 15 5M6 5h9v9" />
+						</svg>
+					</a>
+				</template>
+			</nav>
 		</details>
 	</main>
 </template>

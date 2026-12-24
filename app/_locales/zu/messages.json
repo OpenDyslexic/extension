@@ -37,8 +37,15 @@
 	"googleDocsLabel": {
 		"message": "I-Google Amadokhumenti"
 	},
-	"googleDocsTooltip": {
-		"message": "Nika amandla ukusekela okugcwele kwe-Google Amadokhumenti."
+	"excludedBy": {
+		"message": "Kusebenza umthetho wokukhipha i-$SITE$.",
+		"description": "Explains why an excluded parent domain still covers Google Docs. $SITE$ is the parent domain.",
+		"placeholders": {
+			"site": {
+				"content": "$1",
+				"example": "google.com"
+			}
+		}
 	},
 	"fontColorSetting": {
 		"message": "Umbala"

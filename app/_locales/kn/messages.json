@@ -37,8 +37,15 @@
 	"googleDocsLabel": {
 		"message": "Google ಡಾಕ್ಸ್"
 	},
-	"googleDocsTooltip": {
-		"message": "ಪೂರ್ಣ Google ಡಾಕ್ಸ್ ಬೆಂಬಲವನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ."
+	"excludedBy": {
+		"message": "$SITE$ ಅನ್ನು ಹೊರಗಿಡುವ ನಿಯಮ ಇಲ್ಲಿಯೂ ಅನ್ವಯಿಸುತ್ತದೆ.",
+		"description": "Explains why an excluded parent domain still covers Google Docs. $SITE$ is the parent domain.",
+		"placeholders": {
+			"site": {
+				"content": "$1",
+				"example": "google.com"
+			}
+		}
 	},
 	"fontColorSetting": {
 		"message": "ಬಣ್ಣ"

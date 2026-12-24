@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+	<meta charset="utf-8" />
+	<title>OpenDyslexic store preview</title>
+	<style>
+		* {
+			box-sizing: border-box;
+		}
+		body {
+			margin: 0;
+			width: 1280px;
+			height: 800px;
+			overflow: hidden;
+			background: #034a41;
+			color: #072d28;
+			font-family: system-ui, sans-serif;
+			--paper: #ffed83;
+			--tabs: #b2e9d5;
+			--address: #eff6f4;
+			--popup: 430px;
+			--window: 910px;
+		}
+		body::before,
+		body::after {
+			content: 'O';
+			position: absolute;
+			z-index: -1;
+			font: 690px/1 OpenDyslexic;
+			color: #0a5b4e;
+		}
+		body::before {
+			top: -310px;
+			left: -235px;
+			transform: rotate(28deg);
+		}
+		body::after {
+			bottom: -295px;
+			right: -207px;
+			transform: rotate(-32deg);
+		}
+		h1 {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			margin: 0;
+			height: 204px;
+			font: 42px/1.26 OpenDyslexic;
+			text-align: center;
+			filter: drop-shadow(0 5px 0 #002c253d);
+		}
+		h1 span {
+			display: block;
+			white-space: nowrap;
+			background: var(--paper);
+			padding: 8px 31px 5px;
+			border-radius: 24px;
+		}
+		h1 span:first-child {
+			position: relative;
+			border-radius: 24px 24px 0 0;
+			padding-bottom: 0;
+		}
+		h1 span:first-child::before,
+		h1 span:first-child::after {
+			content: '';
+			position: absolute;
+			width: 19px;
+			height: 19px;
+			bottom: 0;
+		}
+		h1 span:first-child::before {
+			right: 100%;
+			background: radial-gradient(
+				circle at 0 0,
+				transparent 18px,
+				var(--paper) 19px
+			);
+		}
+		h1 span:first-child::after {
+			left: 100%;
+			background: radial-gradient(
+				circle at 100% 0,
+				transparent 18px,
+				var(--paper) 19px
+			);
+		}
+		h1 span:last-child {
+			font-size: 54px;
+			font-weight: 700;
+			padding-top: 1px;
+			padding-bottom: 14px;
+		}
+		.browser {
+			position: absolute;
+			left: 62px;
+			top: 205px;
+			width: var(--window);
+			background: white;
+			color: #263d3e;
+			border-radius: 18px;
+			box-shadow:
+				0 22px 42px #03231d52,
+				0 4px 10px #00282033;
+			overflow: hidden;
+		}
+		.bar,
+		.dots,
+		.tab,
+		.toolbar,
+		.address {
+			display: flex;
+			align-items: center;
+		}
+		.bar {
+			background: var(--tabs);
+			height: 42px;
+			gap: 16px;
+			padding: 0 18px;
+		}
+		.dots {
+			gap: 7px;
+			margin-right: 5px;
+		}
+		.dots b {
+			width: 12px;
+			height: 12px;
+			border-radius: 100%;
+			background: #ff6356;
+			box-shadow: inset 0 0 0 1px #00332c14;
+		}
+		.dots b:nth-child(2) {
+			background: #ffbf38;
+		}
+		.dots b:last-child {
+			background: #2dcc5d;
+		}
+		.tab {
+			gap: 10px;
+			background: white;
+			border-radius: 11px 11px 0 0;
+			height: 36px;
+			align-self: flex-end;
+			padding: 0 14px;
+			width: 270px;
+			font-size: 14px;
+			font-weight: 500;
+		}
+		.tab span,
+		.address span {
+			flex: 1;
+			overflow: hidden;
+			white-space: nowrap;
+			text-overflow: ellipsis;
+		}
+		.tab b {
+			font-size: 20px;
+			font-weight: 400;
+		}
+		.bar > span {
+			font-size: 22px;
+		}
+		.toolbar {
+			height: 52px;
+			gap: 17px;
+			padding: 0 19px;
+			border-bottom: 1px solid #dfe4e3;
+		}
+		svg {
+			width: 19px;
+			height: 19px;
+			stroke: currentColor;
+			stroke-width: 1.9;
+			stroke-linejoin: round;
+			stroke-linecap: round;
+			fill: none;
+			flex-shrink: 0;
+		}
+		.tab svg {
+			width: 16px;
+			height: 16px;
+			opacity: 0.8;
+		}
+		.address {
+			background: var(--address);
+			height: 34px;
+			flex: 1;
+			min-width: 0;
+			gap: 12px;
+			padding: 0 15px;
+			border-radius: 18px;
+			font-size: 15px;
+		}
+		.address svg {
+			width: 17px;
+			height: 17px;
+		}
+		.pin {
+			border-radius: 9px;
+			background: var(--address);
+			padding: 6px;
+			display: flex;
+		}
+		.pin img {
+			height: 24px;
+			width: 24px;
+		}
+		.web {
+			display: block;
+			width: 100%;
+			height: auto;
+		}
+		.firefox {
+			--tabs: #d2e5ee;
+			--address: #f1f5f8;
+		}
+		.firefox .tab {
+			border-radius: 7px;
+			align-self: center;
+			height: 32px;
+			box-shadow: 0 1px 4px #18183124;
+		}
+		.firefox .address {
+			border-radius: 6px;
+		}
+		.edge {
+			--tabs: #bbe1e4;
+			--address: #eef6f7;
+		}
+		.edge .address {
+			border-radius: 9px;
+		}
+		#popup {
+			position: absolute;
+			display: block;
+			right: 62px;
+			top: 309px;
+			width: var(--popup);
+			border-radius: 17px;
+			box-shadow:
+				0 0 0 1px #0b40322e,
+				0 20px 45px #052b2940,
+				0 3px 12px #04252714;
+		}
+		.creator {
+			--window: 1070px;
+			--popup: 460px;
+		}
+		.creator #popup {
+			top: 306px;
+		}
+		.sites {
+			--window: 960px;
+			--popup: 320px;
+		}
+		.sites #popup {
+			top: 304px;
+		}
+		.styles h1 {
+			position: absolute;
+			inset: 0 0 0 834px;
+			height: 800px;
+			align-items: flex-start;
+			gap: 36px;
+			font: 58px/1.3 OpenDyslexic;
+		}
+		.styles h1 span {
+			border-radius: 23px;
+			padding: 14px 25px 19px;
+		}
+		.styles h1 span::before,
+		.styles h1 span::after {
+			display: none;
+		}
+		.styles h1 span:first-child {
+			font-size: 43px;
+			padding-inline: 22px;
+		}
+		.styles h1 span:nth-child(3) {
+			font-weight: 700;
+		}
+		.styles h1 span:last-child {
+			font-weight: 400;
+			font-style: italic;
+			font-size: inherit;
+		}
+		.styles .browser {
+			width: 525px;
+			border-radius: 13px;
+		}
+		.styles .bar {
+			height: 36px;
+			gap: 12px;
+			padding: 0 13px;
+		}
+		.styles .dots {
+			gap: 5px;
+		}
+		.styles .dots b {
+			width: 10px;
+			height: 10px;
+		}
+		.styles .tab {
+			width: 215px;
+			height: 30px;
+			font-size: 13px;
+		}
+		.styles .toolbar {
+			height: 43px;
+			gap: 11px;
+			padding: 0 13px;
+		}
+		.styles .address {
+			font-size: 13px;
+			height: 28px;
+			gap: 8px;
+			padding: 0 10px;
+		}
+		.styles .toolbar svg {
+			width: 15px;
+			height: 15px;
+		}
+		.styles .pin img {
+			width: 18px;
+			height: 18px;
+		}
+		.styles .browser:nth-child(1) {
+			left: -43px;
+			top: 61px;
+			transform: rotate(-6deg);
+		}
+		.styles .browser:nth-child(2) {
+			left: 94px;
+			top: 83px;
+			transform: rotate(-1.5deg);
+		}
+		.styles .browser:nth-child(3) {
+			left: 238px;
+			top: 107px;
+			transform: rotate(5deg);
+		}
+		.styles #popup {
+			position: absolute;
+			right: 30px;
+			top: 83px;
+			width: 323px;
+			border-radius: 12px;
+		}
+	</style>
+	<h1></h1>
+	<main></main>
+	<template>
+		<section class="browser">
+			<div class="bar">
+				<div class="dots"><b></b><b></b><b></b></div>
+				<div class="tab"
+					><svg viewBox="0 0 24 24">
+						<circle cx="12" cy="12" r="10" />
+						<ellipse cx="12" cy="12" rx="4" ry="10" />
+						<path d="M2 12h20" /></svg
+					><span></span><b>×</b></div
+				>
+				<span>+</span>
+			</div>
+			<div class="toolbar">
+				<svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7" /></svg>
+				<svg viewBox="0 0 24 24" style="opacity: 0.45">
+					<path d="M4 12h16m-7-7 7 7-7 7" />
+				</svg>
+				<svg viewBox="0 0 24 24">
+					<path d="M20 10a8 8 0 1 0-.5 6M20 4v6h-6" />
+				</svg>
+				<div class="address">
+					<svg viewBox="0 0 24 24">
+						<rect x="5" y="10" width="14" height="11" rx="3" />
+						<path d="M8 10V7a4 4 0 1 1 8 0v3" />
+					</svg>
+					<span></span>
+					<svg viewBox="0 0 24 24">
+						<path
+							d="m12 3 3 6 6.5 1-4.7 4.6 1.2 6.5-6-3.1-6 3.1 1.2-6.5L2.5 10 9 9Z"
+						/>
+					</svg>
+				</div>
+				<div class="pin"><img alt="" /></div>
+				<svg viewBox="0 0 24 24">
+					<path d="M5 6h14M5 12h14M5 18h14" />
+				</svg>
+			</div>
+			<img alt="" class="web" />
+		</section>
+	</template>
+</html>

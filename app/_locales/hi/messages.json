@@ -37,8 +37,15 @@
 	"googleDocsLabel": {
 		"message": "गूगल डॉक्स"
 	},
-	"googleDocsTooltip": {
-		"message": "पूर्ण Google डॉक्स समर्थन सक्षम करें."
+	"excludedBy": {
+		"message": "$SITE$ को बाहर रखने का नियम यहाँ भी लागू है।",
+		"description": "Explains why an excluded parent domain still covers Google Docs. $SITE$ is the parent domain.",
+		"placeholders": {
+			"site": {
+				"content": "$1",
+				"example": "google.com"
+			}
+		}
 	},
 	"fontColorSetting": {
 		"message": "रंग"

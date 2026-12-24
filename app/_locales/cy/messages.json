@@ -37,8 +37,15 @@
 	"googleDocsLabel": {
 		"message": "Dogfennau Google"
 	},
-	"googleDocsTooltip": {
-		"message": "Galluogi cefnogaeth lawn Google Docs."
+	"excludedBy": {
+		"message": "Mae’r eithriad ar gyfer $SITE$ yn berthnasol yma.",
+		"description": "Explains why an excluded parent domain still covers Google Docs. $SITE$ is the parent domain.",
+		"placeholders": {
+			"site": {
+				"content": "$1",
+				"example": "google.com"
+			}
+		}
 	},
 	"fontColorSetting": {
 		"message": "Lliw"

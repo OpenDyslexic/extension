@@ -30,8 +30,7 @@
 	"content_scripts": [
 		{
 			"matches": ["http://*/*", "https://*/*", "file:///*"],
-			"js": ["scripts/engine.js"],
-			"exclude_matches": ["*://docs.google.com/*"]
+			"js": ["scripts/engine.js"]
 		}
 	],
 	"background": {

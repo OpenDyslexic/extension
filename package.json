@@ -1,6 +1,6 @@
 {
 	"name": "opendyslexic-for-chrome",
-	"description": "Read websites in OpenDyslexic and choose which sites keep their own fonts.",
+	"description": "Format pages using the OpenDyslexic font and low contrast help.",
 	"author": "Robert James Gabriel ",
 	"license": "MIT",
 	"contributors": [
@@ -26,6 +26,7 @@
 		"safari:app": "npm run safari && node scripts/safari.js",
 		"bump": "node scripts/bump.js && npm run package && node scripts/safari.js --if-available",
 		"test:browser": "playwright test",
+		"screenshots": "node scripts/screenshots.js",
 		"icons": "node scripts/icons.js"
 	},
 	"devDependencies": {
@@ -37,18 +38,16 @@
 		"jest": "^30.4.2",
 		"jest-environment-jsdom": "^30.4.1",
 		"pngjs": "^7.0.0",
-		"prettier": "^3.9.6",
+		"prettier": "^3.10.3",
 		"vue-loader": "^17.2.2",
-		"webpack": "^5.109.2",
-		"webpack-cli": "^7.2.2",
+		"webpack": "^5.114.3",
+		"webpack-cli": "^7.3.4",
 		"zip-webpack-plugin": "^4.0.1"
 	},
 	"dependencies": {
 		"vue": "^3.5.40"
 	},
 	"overrides": {
-		"brace-expansion": "^5.0.8",
-		"test-exclude": "^7.0.1",
 		"glob": "^15.0.10",
 		"minimatch": "^11.0.22",
 		"parse5": "^8.1.1"

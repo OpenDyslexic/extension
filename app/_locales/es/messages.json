@@ -37,8 +37,15 @@
 	"googleDocsLabel": {
 		"message": "Documentos de Google"
 	},
-	"googleDocsTooltip": {
-		"message": "Habilitar la compatibilidad total con Google Docs."
+	"excludedBy": {
+		"message": "Se aplica la exclusión de $SITE$.",
+		"description": "Explains why an excluded parent domain still covers Google Docs. $SITE$ is the parent domain.",
+		"placeholders": {
+			"site": {
+				"content": "$1",
+				"example": "google.com"
+			}
+		}
 	},
 	"fontColorSetting": {
 		"message": "Color"

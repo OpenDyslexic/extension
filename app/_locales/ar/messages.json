@@ -37,8 +37,15 @@
 	"googleDocsLabel": {
 		"message": "مستندات جوجل"
 	},
-	"googleDocsTooltip": {
-		"message": "تمكين الدعم الكامل لـ Google Docs."
+	"excludedBy": {
+		"message": "يشمل الاستثناء الخاص بـ $SITE$ هذا الموقع.",
+		"description": "Explains why an excluded parent domain still covers Google Docs. $SITE$ is the parent domain.",
+		"placeholders": {
+			"site": {
+				"content": "$1",
+				"example": "google.com"
+			}
+		}
 	},
 	"fontColorSetting": {
 		"message": "لون"

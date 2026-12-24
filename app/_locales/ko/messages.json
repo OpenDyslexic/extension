@@ -37,8 +37,15 @@
 	"googleDocsLabel": {
 		"message": "구글 문서"
 	},
-	"googleDocsTooltip": {
-		"message": "Google Docs에 대한 전체 지원을 활성화합니다."
+	"excludedBy": {
+		"message": "$SITE$ 제외 규칙이 적용됩니다.",
+		"description": "Explains why an excluded parent domain still covers Google Docs. $SITE$ is the parent domain.",
+		"placeholders": {
+			"site": {
+				"content": "$1",
+				"example": "google.com"
+			}
+		}
 	},
 	"fontColorSetting": {
 		"message": "색상"

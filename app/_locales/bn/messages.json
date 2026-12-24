@@ -37,8 +37,15 @@
 	"googleDocsLabel": {
 		"message": "Google ডক্স"
 	},
-	"googleDocsTooltip": {
-		"message": "সম্পূর্ণ Google ডক্স সমর্থন সক্ষম করুন৷"
+	"excludedBy": {
+		"message": "$SITE$ বাদ দেওয়ায় এই সাইটটিও বাদ পড়েছে।",
+		"description": "Explains why an excluded parent domain still covers Google Docs. $SITE$ is the parent domain.",
+		"placeholders": {
+			"site": {
+				"content": "$1",
+				"example": "google.com"
+			}
+		}
 	},
 	"fontColorSetting": {
 		"message": "রঙ"

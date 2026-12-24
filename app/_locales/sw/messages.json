@@ -37,8 +37,15 @@
 	"googleDocsLabel": {
 		"message": "Hati za Google"
 	},
-	"googleDocsTooltip": {
-		"message": "Washa usaidizi kamili wa Hati za Google."
+	"excludedBy": {
+		"message": "Kanuni ya kutenga $SITE$ inatumika hapa.",
+		"description": "Explains why an excluded parent domain still covers Google Docs. $SITE$ is the parent domain.",
+		"placeholders": {
+			"site": {
+				"content": "$1",
+				"example": "google.com"
+			}
+		}
 	},
 	"fontColorSetting": {
 		"message": "Rangi"

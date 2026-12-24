@@ -37,8 +37,15 @@
 	"googleDocsLabel": {
 		"message": "Google Dokümanlar"
 	},
-	"googleDocsTooltip": {
-		"message": "Google Dokümanlar'ın tam desteğini etkinleştirin."
+	"excludedBy": {
+		"message": "$SITE$ için belirlenen hariç tutma kuralı geçerlidir.",
+		"description": "Explains why an excluded parent domain still covers Google Docs. $SITE$ is the parent domain.",
+		"placeholders": {
+			"site": {
+				"content": "$1",
+				"example": "google.com"
+			}
+		}
 	},
 	"fontColorSetting": {
 		"message": "Renk"

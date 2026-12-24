@@ -37,8 +37,15 @@
 	"googleDocsLabel": {
 		"message": "Google Dokument"
 	},
-	"googleDocsTooltip": {
-		"message": "Aktivera fullständig support för Google Dokument."
+	"excludedBy": {
+		"message": "Omfattas av undantaget för $SITE$.",
+		"description": "Explains why an excluded parent domain still covers Google Docs. $SITE$ is the parent domain.",
+		"placeholders": {
+			"site": {
+				"content": "$1",
+				"example": "google.com"
+			}
+		}
 	},
 	"fontColorSetting": {
 		"message": "Färg"

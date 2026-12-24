@@ -4,7 +4,7 @@
 		"description": "Format pages using the OpenDyslexic font and low contrast help."
 	},
 	"appNameFirefox": {
-		"message": "OpenDyslexic for Firefox",
+		"message": "OpenDyslexic",
 		"description": "Format pages using the OpenDyslexic font and low contrast help."
 	},
 	"appName": {
@@ -37,8 +37,15 @@
 	"googleDocsLabel": {
 		"message": "Google Dokumenter"
 	},
-	"googleDocsTooltip": {
-		"message": "Aktiver full støtte for Google Dokumenter."
+	"excludedBy": {
+		"message": "Omfattes av unntaket for $SITE$.",
+		"description": "Explains why an excluded parent domain still covers Google Docs. $SITE$ is the parent domain.",
+		"placeholders": {
+			"site": {
+				"content": "$1",
+				"example": "google.com"
+			}
+		}
 	},
 	"fontColorSetting": {
 		"message": "Farge"

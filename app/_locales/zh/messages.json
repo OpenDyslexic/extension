@@ -37,8 +37,15 @@
 	"googleDocsLabel": {
 		"message": "Google 文档"
 	},
-	"googleDocsTooltip": {
-		"message": "启用完整的 Google Docs 支持。"
+	"excludedBy": {
+		"message": "已根据 $SITE$ 的规则排除。",
+		"description": "Explains why an excluded parent domain still covers Google Docs. $SITE$ is the parent domain.",
+		"placeholders": {
+			"site": {
+				"content": "$1",
+				"example": "google.com"
+			}
+		}
 	},
 	"fontColorSetting": {
 		"message": "颜色"

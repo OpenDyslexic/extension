@@ -37,8 +37,15 @@
 	"googleDocsLabel": {
 		"message": "Έγγραφα Google"
 	},
-	"googleDocsTooltip": {
-		"message": "Ενεργοποιήστε την πλήρη υποστήριξη των Εγγράφων Google."
+	"excludedBy": {
+		"message": "Ισχύει η εξαίρεση για το $SITE$.",
+		"description": "Explains why an excluded parent domain still covers Google Docs. $SITE$ is the parent domain.",
+		"placeholders": {
+			"site": {
+				"content": "$1",
+				"example": "google.com"
+			}
+		}
 	},
 	"fontColorSetting": {
 		"message": "Χρώμα"
