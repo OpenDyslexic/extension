@@ -198,5 +198,23 @@
 	},
 	"off": {
 		"message": "Tắt"
+	},
+	"links": {
+		"message": "Trợ giúp và liên kết"
+	},
+	"invalidSite": {
+		"message": "Nhập một trang web như example.com."
+	},
+	"storageError": {
+		"message": "Không thể truy cập chế độ cài đặt. Hãy thử lại."
+	},
+	"regular": {
+		"message": "Thường"
+	},
+	"bold": {
+		"message": "Đậm"
+	},
+	"italic": {
+		"message": "Nghiêng"
 	}
 }

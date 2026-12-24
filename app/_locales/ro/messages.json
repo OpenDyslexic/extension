@@ -198,5 +198,23 @@
 	},
 	"off": {
 		"message": "Dezactivat"
+	},
+	"links": {
+		"message": "Ajutor și linkuri"
+	},
+	"invalidSite": {
+		"message": "Introdu un site precum example.com."
+	},
+	"storageError": {
+		"message": "Nu s-au putut accesa setările. Încearcă din nou."
+	},
+	"regular": {
+		"message": "Normal"
+	},
+	"bold": {
+		"message": "Aldin"
+	},
+	"italic": {
+		"message": "Cursiv"
 	}
 }

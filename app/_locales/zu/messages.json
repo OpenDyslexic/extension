@@ -198,5 +198,23 @@
 	},
 	"off": {
 		"message": "Kuvalwe"
+	},
+	"links": {
+		"message": "Usizo nezixhumanisi"
+	},
+	"invalidSite": {
+		"message": "Faka iwebhusayithi efana ne-example.com."
+	},
+	"storageError": {
+		"message": "Ayikwazanga ukufinyelela izilungiselelo. Zama futhi."
+	},
+	"regular": {
+		"message": "Okuvamile"
+	},
+	"bold": {
+		"message": "Okugqamile"
+	},
+	"italic": {
+		"message": "Okutshekile"
 	}
 }

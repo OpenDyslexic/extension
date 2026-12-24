@@ -198,5 +198,23 @@
 	},
 	"off": {
 		"message": "Av"
+	},
+	"links": {
+		"message": "Hjälp och länkar"
+	},
+	"invalidSite": {
+		"message": "Ange en webbplats som example.com."
+	},
+	"storageError": {
+		"message": "Det gick inte att komma åt inställningarna. Försök igen."
+	},
+	"regular": {
+		"message": "Normal"
+	},
+	"bold": {
+		"message": "Fet"
+	},
+	"italic": {
+		"message": "Kursiv"
 	}
 }

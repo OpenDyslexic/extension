@@ -198,5 +198,23 @@
 	},
 	"off": {
 		"message": "Nonaktif"
+	},
+	"links": {
+		"message": "Bantuan dan tautan"
+	},
+	"invalidSite": {
+		"message": "Masukkan situs seperti example.com."
+	},
+	"storageError": {
+		"message": "Tidak dapat mengakses setelan. Coba lagi."
+	},
+	"regular": {
+		"message": "Reguler"
+	},
+	"bold": {
+		"message": "Tebal"
+	},
+	"italic": {
+		"message": "Miring"
 	}
 }

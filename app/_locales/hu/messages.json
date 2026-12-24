@@ -198,5 +198,23 @@
 	},
 	"off": {
 		"message": "Ki"
+	},
+	"links": {
+		"message": "Súgó és hivatkozások"
+	},
+	"invalidSite": {
+		"message": "Adj meg egy webhelyet, például example.com."
+	},
+	"storageError": {
+		"message": "A beállítások nem érhetők el. Próbáld újra."
+	},
+	"regular": {
+		"message": "Normál"
+	},
+	"bold": {
+		"message": "Félkövér"
+	},
+	"italic": {
+		"message": "Dőlt"
 	}
 }

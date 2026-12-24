@@ -198,5 +198,23 @@
 	},
 	"off": {
 		"message": "Disattivo"
+	},
+	"links": {
+		"message": "Aiuto e link"
+	},
+	"invalidSite": {
+		"message": "Inserisci un sito come example.com."
+	},
+	"storageError": {
+		"message": "Impossibile accedere alle impostazioni. Riprova."
+	},
+	"regular": {
+		"message": "Normale"
+	},
+	"bold": {
+		"message": "Grassetto"
+	},
+	"italic": {
+		"message": "Corsivo"
 	}
 }

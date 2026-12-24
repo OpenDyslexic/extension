@@ -198,5 +198,23 @@
 	},
 	"off": {
 		"message": "Išjungta"
+	},
+	"links": {
+		"message": "Pagalba ir nuorodos"
+	},
+	"invalidSite": {
+		"message": "Įveskite svetainę, pvz., example.com."
+	},
+	"storageError": {
+		"message": "Nepavyko pasiekti nustatymų. Bandykite dar kartą."
+	},
+	"regular": {
+		"message": "Įprastas"
+	},
+	"bold": {
+		"message": "Pusjuodis"
+	},
+	"italic": {
+		"message": "Kursyvas"
 	}
 }

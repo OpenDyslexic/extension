@@ -198,5 +198,23 @@
 	},
 	"off": {
 		"message": "Вимк."
+	},
+	"links": {
+		"message": "Довідка й посилання"
+	},
+	"invalidSite": {
+		"message": "Введіть сайт, наприклад example.com."
+	},
+	"storageError": {
+		"message": "Не вдалося отримати доступ до налаштувань. Спробуйте ще раз."
+	},
+	"regular": {
+		"message": "Звичайний"
+	},
+	"bold": {
+		"message": "Жирний"
+	},
+	"italic": {
+		"message": "Курсив"
 	}
 }

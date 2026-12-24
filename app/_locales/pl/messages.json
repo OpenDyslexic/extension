@@ -198,5 +198,23 @@
 	},
 	"off": {
 		"message": "Wyłączone"
+	},
+	"links": {
+		"message": "Pomoc i linki"
+	},
+	"invalidSite": {
+		"message": "Wpisz adres strony, np. example.com."
+	},
+	"storageError": {
+		"message": "Brak dostępu do ustawień. Spróbuj ponownie."
+	},
+	"regular": {
+		"message": "Zwykła"
+	},
+	"bold": {
+		"message": "Pogrubiona"
+	},
+	"italic": {
+		"message": "Kursywa"
 	}
 }

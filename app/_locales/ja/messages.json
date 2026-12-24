@@ -198,5 +198,23 @@
 	},
 	"off": {
 		"message": "オフ"
+	},
+	"links": {
+		"message": "ヘルプとリンク"
+	},
+	"invalidSite": {
+		"message": "example.com のようなサイトを入力してください。"
+	},
+	"storageError": {
+		"message": "設定にアクセスできません。もう一度お試しください。"
+	},
+	"regular": {
+		"message": "標準"
+	},
+	"bold": {
+		"message": "太字"
+	},
+	"italic": {
+		"message": "斜体"
 	}
 }

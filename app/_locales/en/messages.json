@@ -1,27 +1,27 @@
 {
 	"appNameEdge": {
 		"message": "OpenDyslexic for Edge",
-		"description": "Format pages using the OpenDyslexic font and low contrast help."
+		"description": "Read websites in OpenDyslexic and choose which sites keep their own fonts."
 	},
 	"appNameFirefox": {
 		"message": "OpenDyslexic for Firefox",
-		"description": "Format pages using the OpenDyslexic font and low contrast help."
+		"description": "Read websites in OpenDyslexic and choose which sites keep their own fonts."
 	},
 	"appName": {
 		"message": "OpenDyslexic for Chrome",
-		"description": "Format pages using the OpenDyslexic font and low contrast help."
+		"description": "Read websites in OpenDyslexic and choose which sites keep their own fonts."
 	},
 
 	"appTitle": {
 		"message": "OpenDyslexic",
-		"description": "Format pages using the OpenDyslexic font and low contrast help."
+		"description": "Read websites in OpenDyslexic and choose which sites keep their own fonts."
 	},
 	"appDescription": {
-		"message": "Format pages using the OpenDyslexic font and low contrast help",
-		"description": "Format pages using the OpenDyslexic font and low contrast help"
+		"message": "Read websites in OpenDyslexic and choose which sites keep their own fonts",
+		"description": "Read websites in OpenDyslexic and choose which sites keep their own fonts"
 	},
 	"feature_specialized_font_options": {
-		"message": "Font options"
+		"message": "Font style"
 	},
 	"options": {
 		"message": "Options"
@@ -144,7 +144,7 @@
 		"message": "Support website."
 	},
 	"saved": {
-		"message": "Settings Applied"
+		"message": "Settings saved"
 	},
 	"toggleExtension": {
 		"message": "Toggle OpenDyslexic",
@@ -177,8 +177,8 @@
 		"description": "Shown when the excluded site list is empty"
 	},
 	"excludeLimitReached": {
-		"message": "You can exclude up to 5 sites.",
-		"description": "Shown when the user tries to exceed the excluded site limit"
+		"message": "Remove a site to add another.",
+		"description": "Shown when all five exclusion slots are in use"
 	},
 	"siteAlreadyExcluded": {
 		"message": "That site is already excluded.",
@@ -206,5 +206,23 @@
 	},
 	"off": {
 		"message": "Off"
+	},
+	"links": {
+		"message": "Help and links"
+	},
+	"invalidSite": {
+		"message": "Enter a website such as example.com."
+	},
+	"storageError": {
+		"message": "Couldn’t access your settings. Please try again."
+	},
+	"regular": {
+		"message": "Regular"
+	},
+	"bold": {
+		"message": "Bold"
+	},
+	"italic": {
+		"message": "Italic"
 	}
 }

@@ -198,5 +198,23 @@
 	},
 	"off": {
 		"message": "Desactivat"
+	},
+	"links": {
+		"message": "Ajuda i enllaços"
+	},
+	"invalidSite": {
+		"message": "Introduïu un lloc web com ara example.com."
+	},
+	"storageError": {
+		"message": "No s’ha pogut accedir a la configuració. Torneu-ho a provar."
+	},
+	"regular": {
+		"message": "Normal"
+	},
+	"bold": {
+		"message": "Negreta"
+	},
+	"italic": {
+		"message": "Cursiva"
 	}
 }

@@ -198,5 +198,23 @@
 	},
 	"off": {
 		"message": "Искључено"
+	},
+	"links": {
+		"message": "Помоћ и везе"
+	},
+	"invalidSite": {
+		"message": "Унесите сајт као што је example.com."
+	},
+	"storageError": {
+		"message": "Подешавања нису доступна. Покушајте поново."
+	},
+	"regular": {
+		"message": "Обичан"
+	},
+	"bold": {
+		"message": "Подебљан"
+	},
+	"italic": {
+		"message": "Курзив"
 	}
 }

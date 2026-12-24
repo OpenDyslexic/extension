@@ -198,5 +198,23 @@
 	},
 	"off": {
 		"message": "خاموش"
+	},
+	"links": {
+		"message": "راهنما و پیوندها"
+	},
+	"invalidSite": {
+		"message": "سایتی مانند example.com وارد کنید."
+	},
+	"storageError": {
+		"message": "دسترسی به تنظیمات ممکن نیست. دوباره تلاش کنید."
+	},
+	"regular": {
+		"message": "معمولی"
+	},
+	"bold": {
+		"message": "پررنگ"
+	},
+	"italic": {
+		"message": "مورب"
 	}
 }

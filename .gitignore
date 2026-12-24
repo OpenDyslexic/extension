@@ -46,3 +46,5 @@ Contact GitHub API Training Shop Blog About
 
 # macOS
 .DS_Store
+test-results/
+playwright-report/

@@ -33,3 +33,14 @@ describe('getAdverts', () => {
 		});
 	});
 });
+
+it.each(['firefox', 'safari', 'edge'])(
+	'does not send %s users to review Chrome',
+	(browser) => {
+		const links = getAdverts((key) => key, browser);
+		expect(
+			links.some((link) => link.href.includes('chrome.google.com'))
+		).toBe(false);
+		expect(new Set(links.map((link) => link.href)).size).toBe(links.length);
+	}
+);

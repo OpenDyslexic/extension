@@ -12,11 +12,11 @@
 		"description": "Format pages using the OpenDyslexic font and low contrast help."
 	},
 	"appTitle": {
-		"message": "开放阅读障碍",
+		"message": "OpenDyslexic",
 		"description": "Format pages using the OpenDyslexic font and low contrast help."
 	},
 	"appDescription": {
-		"message": "使用 OpenDyslexic 字体和低对比度辅助来格式化网页",
+		"message": "使用 OpenDyslexic 字体显示网页文字",
 		"description": "Format pages using the OpenDyslexic font and low contrast help"
 	},
 	"feature_specialized_font_options": {
@@ -32,7 +32,7 @@
 		"message": "选择要使用的字体。"
 	},
 	"enableFontLabel": {
-		"message": "使能够"
+		"message": "启用"
 	},
 	"googleDocsLabel": {
 		"message": "Google 文档"
@@ -194,9 +194,27 @@
 		"message": "了解 OpenDyslexic"
 	},
 	"on": {
-		"message": "开"
+		"message": "开启"
 	},
 	"off": {
-		"message": "关"
+		"message": "关闭"
+	},
+	"links": {
+		"message": "帮助和链接"
+	},
+	"invalidSite": {
+		"message": "请输入网站，例如 example.com。"
+	},
+	"storageError": {
+		"message": "无法访问设置，请重试。"
+	},
+	"regular": {
+		"message": "常规"
+	},
+	"bold": {
+		"message": "粗体"
+	},
+	"italic": {
+		"message": "斜体"
 	}
 }

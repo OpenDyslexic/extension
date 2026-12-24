@@ -1,117 +1,66 @@
-let storageChangeListener;
+import { watchSettings } from '../../app/scripts/settings';
 
-beforeEach(() => {
-	jest.clearAllMocks();
+beforeEach(() => jest.clearAllMocks());
+function start() {
+	jest.isolateModules(() => require('../../app/scripts/background/index'));
+	return chrome.storage.onChanged.addListener.mock.calls[0][0];
+}
 
-	chrome.storage.onChanged.addListener.mockImplementation((listener) => {
-		storageChangeListener = listener;
-	});
-
-	chrome.storage.local.get.mockImplementation((keys, callback) => {
-		if (callback) {
-			const result = {};
-			if (Array.isArray(keys)) {
-				keys.forEach((key) => {
-					result[key] = undefined;
-				});
-			}
-			callback(result);
-		}
-		return Promise.resolve({ found: false, item: '' });
-	});
-
-	jest.isolateModules(() => {
-		require('../../app/scripts/background/index');
+it('initializes the badge from local storage and observes only enabled', async () => {
+	chrome.storage.local.get.mockResolvedValueOnce({ enabled: true });
+	const changed = start();
+	await Promise.resolve();
+	expect(chrome.storage.local.get).toHaveBeenCalledWith(['enabled']);
+	expect(chrome.action.setBadgeText).toHaveBeenCalledWith({ text: 'on' });
+	changed({ enabled: { newValue: false } }, 'sync');
+	changed({ font: { newValue: 'italic' } }, 'local');
+	changed({ enabled: { newValue: true } }, 'local');
+	expect(chrome.action.setBadgeText).toHaveBeenCalledTimes(1);
+	changed({ enabled: { newValue: false } }, 'local');
+	expect(chrome.action.setBadgeText).toHaveBeenLastCalledWith({
+		text: 'off'
 	});
 });
 
-describe('background initialization', () => {
-	it('registers storage change listener', () => {
-		expect(chrome.storage.onChanged.addListener).toHaveBeenCalled();
-	});
-
-	it('loads initial enabled state from storage', () => {
-		expect(chrome.storage.local.get).toHaveBeenCalledWith(
-			['enabled'],
-			expect.any(Function)
-		);
-	});
-
-	it('sets initial badge state from storage', () => {
-		expect(chrome.action.setBadgeBackgroundColor).toHaveBeenCalled();
-		expect(chrome.action.setBadgeText).toHaveBeenCalled();
-	});
+it('does not let a stale read undo a change while starting up', async () => {
+	chrome.storage.local.get.mockResolvedValueOnce({ enabled: true });
+	const changed = start();
+	changed({ enabled: { newValue: undefined } }, 'local');
+	await Promise.resolve();
+	expect(chrome.action.setBadgeText).toHaveBeenCalledTimes(1);
+	expect(chrome.action.setBadgeText).toHaveBeenCalledWith({ text: 'off' });
 });
 
-describe('storage change handling', () => {
-	it('ignores changes from non-local/sync areas', async () => {
-		await storageChangeListener({ enabled: { newValue: true } }, 'managed');
-		expect(chrome.tabs.query).not.toHaveBeenCalled();
+it('merges startup changes and delivers related settings in one update', async () => {
+	const render = jest.fn();
+	chrome.storage.local.get.mockResolvedValueOnce({
+		enabled: true,
+		font: 'regular'
 	});
+	watchSettings(['enabled', 'font'], render);
+	const changed = chrome.storage.onChanged.addListener.mock.calls[0][0];
+	changed({ font: { newValue: 'italic' } }, 'local');
+	await Promise.resolve();
+	expect(render).toHaveBeenCalledWith({ enabled: true, font: 'italic' });
+	changed(
+		{ font: { newValue: 'bold' }, enabled: { newValue: false } },
+		'local'
+	);
+	expect(render).toHaveBeenCalledTimes(2);
+	expect(render).toHaveBeenLastCalledWith({ enabled: false, font: 'bold' });
+});
 
-	it('sends message to all tabs when enabled changes', async () => {
-		chrome.storage.local.get.mockImplementation((key) =>
-			Promise.resolve({ [key]: undefined })
-		);
-		chrome.tabs.query.mockImplementation((query, callback) => {
-			callback([{ id: 1 }, { id: 2 }]);
-		});
-
-		await storageChangeListener({ enabled: { newValue: true } }, 'local');
-
-		expect(chrome.tabs.query).toHaveBeenCalled();
-	});
-
-	it('sends message to all tabs when font changes', async () => {
-		chrome.storage.local.get.mockImplementation((key) =>
-			Promise.resolve({ [key]: undefined })
-		);
-		chrome.tabs.query.mockImplementation((query, callback) => {
-			callback([{ id: 1 }]);
-		});
-
-		await storageChangeListener({ font: { newValue: 'bold' } }, 'local');
-
-		expect(chrome.tabs.query).toHaveBeenCalled();
-	});
-
-	it('sends message to all tabs when excluded sites change', async () => {
-		chrome.storage.local.get.mockImplementation((key) =>
-			Promise.resolve({ [key]: undefined })
-		);
-		chrome.tabs.query.mockImplementation((query, callback) => {
-			callback([{ id: 1 }]);
-		});
-
-		await storageChangeListener(
-			{ excludedSites: { newValue: ['example.com'] } },
-			'local'
-		);
-
-		expect(chrome.tabs.sendMessage).toHaveBeenCalledWith(
-			1,
-			expect.objectContaining({
-				type: 'updateExcludedSites',
-				excludedSites: ['example.com']
-			})
-		);
-	});
-
-	it('updates badge when enabled changes', async () => {
-		jest.clearAllMocks();
-		chrome.storage.local.get.mockImplementation((key) =>
-			Promise.resolve({ [key]: undefined })
-		);
-
-		await storageChangeListener({ enabled: { newValue: true } }, 'local');
-
-		expect(chrome.action.setBadgeBackgroundColor).toHaveBeenCalledWith(
-			{ color: '#34c759' },
-			expect.any(Function)
-		);
-		expect(chrome.action.setBadgeText).toHaveBeenCalledWith(
-			{ text: 'on' },
-			expect.any(Function)
-		);
-	});
+it('reports a rejected settings read', async () => {
+	const report = jest.fn();
+	const error = new Error('unavailable');
+	chrome.storage.local.get.mockRejectedValueOnce(error);
+	const render = jest.fn();
+	watchSettings(['enabled'], render, report);
+	await Promise.resolve();
+	expect(report).toHaveBeenCalledWith(error);
+	chrome.storage.onChanged.addListener.mock.calls[0][0](
+		{ enabled: { newValue: true } },
+		'local'
+	);
+	expect(render).toHaveBeenCalledWith({ enabled: true });
 });

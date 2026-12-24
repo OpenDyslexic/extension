@@ -198,5 +198,23 @@
 	},
 	"off": {
 		"message": "Desativado"
+	},
+	"links": {
+		"message": "Ajuda e ligações"
+	},
+	"invalidSite": {
+		"message": "Introduza um site como example.com."
+	},
+	"storageError": {
+		"message": "Não foi possível aceder às definições. Tente novamente."
+	},
+	"regular": {
+		"message": "Normal"
+	},
+	"bold": {
+		"message": "Negrito"
+	},
+	"italic": {
+		"message": "Itálico"
 	}
 }

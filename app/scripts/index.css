@@ -1,7 +1,0 @@
-@import 'tailwindcss';
-
-@plugin "daisyui" {
-	themes: light;
-	root: '*';
-	logs: false;
-}

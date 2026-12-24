@@ -198,5 +198,23 @@
 	},
 	"off": {
 		"message": "Выкл."
+	},
+	"links": {
+		"message": "Справка и ссылки"
+	},
+	"invalidSite": {
+		"message": "Введите сайт, например example.com."
+	},
+	"storageError": {
+		"message": "Нет доступа к настройкам. Повторите попытку."
+	},
+	"regular": {
+		"message": "Обычный"
+	},
+	"bold": {
+		"message": "Жирный"
+	},
+	"italic": {
+		"message": "Курсив"
 	}
 }

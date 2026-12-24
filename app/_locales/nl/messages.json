@@ -198,5 +198,23 @@
 	},
 	"off": {
 		"message": "Uit"
+	},
+	"links": {
+		"message": "Hulp en links"
+	},
+	"invalidSite": {
+		"message": "Voer een website in zoals example.com."
+	},
+	"storageError": {
+		"message": "Geen toegang tot de instellingen. Probeer het opnieuw."
+	},
+	"regular": {
+		"message": "Normaal"
+	},
+	"bold": {
+		"message": "Vet"
+	},
+	"italic": {
+		"message": "Cursief"
 	}
 }

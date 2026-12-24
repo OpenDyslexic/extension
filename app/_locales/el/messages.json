@@ -198,5 +198,23 @@
 	},
 	"off": {
 		"message": "Ανενεργό"
+	},
+	"links": {
+		"message": "Βοήθεια και σύνδεσμοι"
+	},
+	"invalidSite": {
+		"message": "Εισαγάγετε έναν ιστότοπο όπως example.com."
+	},
+	"storageError": {
+		"message": "Δεν ήταν δυνατή η πρόσβαση στις ρυθμίσεις. Δοκιμάστε ξανά."
+	},
+	"regular": {
+		"message": "Κανονικά"
+	},
+	"bold": {
+		"message": "Έντονα"
+	},
+	"italic": {
+		"message": "Πλάγια"
 	}
 }

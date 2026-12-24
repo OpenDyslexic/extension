@@ -198,5 +198,23 @@
 	},
 	"off": {
 		"message": "Af"
+	},
+	"links": {
+		"message": "Hulp en skakels"
+	},
+	"invalidSite": {
+		"message": "Voer ’n webwerf soos example.com in."
+	},
+	"storageError": {
+		"message": "Kon nie toegang tot instellings kry nie. Probeer weer."
+	},
+	"regular": {
+		"message": "Gewoon"
+	},
+	"bold": {
+		"message": "Vet"
+	},
+	"italic": {
+		"message": "Kursief"
 	}
 }

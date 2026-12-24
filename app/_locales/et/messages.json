@@ -198,5 +198,23 @@
 	},
 	"off": {
 		"message": "Väljas"
+	},
+	"links": {
+		"message": "Abi ja lingid"
+	},
+	"invalidSite": {
+		"message": "Sisesta veebisait, näiteks example.com."
+	},
+	"storageError": {
+		"message": "Seadetele ei pääse ligi. Proovi uuesti."
+	},
+	"regular": {
+		"message": "Tavaline"
+	},
+	"bold": {
+		"message": "Paks"
+	},
+	"italic": {
+		"message": "Kaldkiri"
 	}
 }

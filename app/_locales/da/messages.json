@@ -198,5 +198,23 @@
 	},
 	"off": {
 		"message": "Fra"
+	},
+	"links": {
+		"message": "Hjælp og links"
+	},
+	"invalidSite": {
+		"message": "Indtast et websted som example.com."
+	},
+	"storageError": {
+		"message": "Kan ikke få adgang til indstillinger. Prøv igen."
+	},
+	"regular": {
+		"message": "Normal"
+	},
+	"bold": {
+		"message": "Fed"
+	},
+	"italic": {
+		"message": "Kursiv"
 	}
 }

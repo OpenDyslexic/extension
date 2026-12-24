@@ -1,9 +1,10 @@
-import { $helperbird_i18n } from '@scripts/content/utils';
 import { createApp } from 'vue';
 import App from '@scripts/app.vue';
+import { extension } from './settings';
 
-const app = createApp(App);
-
-app.provide('$helperbird_i18n', $helperbird_i18n);
-
-app.mount('#app');
+const lang = extension.i18n.getUILanguage().replaceAll('_', '-');
+document.documentElement.lang = lang;
+document.documentElement.dir = /^(ar|fa|he|ur)(-|$)/i.test(lang)
+	? 'rtl'
+	: 'ltr';
+createApp(App).mount('#app');

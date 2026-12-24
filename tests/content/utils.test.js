@@ -109,7 +109,10 @@ describe('isEmpty', () => {
 describe('$helperbird_i18n', () => {
 	it('calls chrome.i18n.getMessage with the key', () => {
 		$helperbird_i18n('testKey');
-		expect(chrome.i18n.getMessage).toHaveBeenCalledWith('testKey', null);
+		expect(chrome.i18n.getMessage).toHaveBeenCalledWith(
+			'testKey',
+			undefined
+		);
 	});
 
 	it('passes replacement string to getMessage', () => {
@@ -227,4 +230,26 @@ describe('getBrowser', () => {
 		});
 		expect(getBrowser()).toBe('chrome');
 	});
+});
+
+it.each([
+	'https://',
+	'not a site',
+	'user:pass@example.org',
+	'javascript:alert(1)',
+	'chrome://settings',
+	'https://a..com',
+	'bad-.net',
+	'/a/path',
+	'foo:99999'
+])('rejects an invalid exclusion %s', (input) => {
+	expect(normaliseHost(input)).toBe('');
+});
+
+it.each([
+	['https://BÜCHER.de./page', 'xn--bcher-kva.de'],
+	['http://[::1]:8080', '[::1]'],
+	['localhost:3000', 'localhost']
+])('normalizes %s', (input, host) => {
+	expect(normaliseHost(input)).toBe(host);
 });

@@ -198,5 +198,23 @@
 	},
 	"off": {
 		"message": "ಆಫ್"
+	},
+	"links": {
+		"message": "ಸಹಾಯ ಮತ್ತು ಲಿಂಕ್‌ಗಳು"
+	},
+	"invalidSite": {
+		"message": "example.com ನಂತಹ ವೆಬ್‌ಸೈಟ್ ನಮೂದಿಸಿ."
+	},
+	"storageError": {
+		"message": "ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಪ್ರವೇಶಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+	},
+	"regular": {
+		"message": "ಸಾಮಾನ್ಯ"
+	},
+	"bold": {
+		"message": "ದಪ್ಪ"
+	},
+	"italic": {
+		"message": "ಓರೆ"
 	}
 }

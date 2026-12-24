@@ -1,4 +1,4 @@
-export function $helperbird_i18n(params, replace = null) {
+export function $helperbird_i18n(params, replace) {
 	return typeof browser !== 'undefined'
 		? browser.i18n.getMessage(params, replace)
 		: chrome.i18n.getMessage(params, replace);
@@ -44,19 +44,37 @@ export const MAX_EXCLUDED_SITES = 5;
  * a leading www. - down to a bare, comparable hostname.
  */
 export function normaliseHost(value) {
-	if (isEmpty(value)) {
+	if (typeof value !== 'string') return '';
+	const input = value.trim();
+	if (
+		!input ||
+		/[\\\s]/.test(input.split(/[?#]/)[0]) ||
+		input.startsWith('/')
+	)
+		return '';
+	try {
+		const url = new URL(
+			/^[a-z][a-z0-9+.-]*:\/\//i.test(input) ? input : 'https://' + input
+		);
+		if (
+			!['http:', 'https:'].includes(url.protocol) ||
+			url.username ||
+			url.password
+		)
+			return '';
+		const host = url.hostname.replace(/\.$/, '').replace(/^www\./, '');
+		if (host.startsWith('[')) return host; // URL validated an IPv6 literal.
+		const valid =
+			host.length <= 253 &&
+			host
+				.split('.')
+				.every((label) =>
+					/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i.test(label)
+				);
+		return valid ? host : '';
+	} catch {
 		return '';
 	}
-
-	return String(value)
-		.trim()
-		.toLowerCase()
-		.replace(/^[a-z][a-z0-9+.-]*:\/\//, '')
-		.split('/')[0]
-		.split('?')[0]
-		.split('#')[0]
-		.split(':')[0]
-		.replace(/^www\./, '');
 }
 
 /**

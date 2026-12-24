@@ -198,5 +198,23 @@
 	},
 	"off": {
 		"message": "Kapalı"
+	},
+	"links": {
+		"message": "Yardım ve bağlantılar"
+	},
+	"invalidSite": {
+		"message": "example.com gibi bir site girin."
+	},
+	"storageError": {
+		"message": "Ayarlara erişilemedi. Tekrar deneyin."
+	},
+	"regular": {
+		"message": "Normal"
+	},
+	"bold": {
+		"message": "Kalın"
+	},
+	"italic": {
+		"message": "İtalik"
 	}
 }

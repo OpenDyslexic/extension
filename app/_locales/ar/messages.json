@@ -198,5 +198,23 @@
 	},
 	"off": {
 		"message": "معطّل"
+	},
+	"links": {
+		"message": "المساعدة والروابط"
+	},
+	"invalidSite": {
+		"message": "أدخل موقعًا مثل example.com."
+	},
+	"storageError": {
+		"message": "تعذر الوصول إلى الإعدادات. حاول مرة أخرى."
+	},
+	"regular": {
+		"message": "عادي"
+	},
+	"bold": {
+		"message": "عريض"
+	},
+	"italic": {
+		"message": "مائل"
 	}
 }

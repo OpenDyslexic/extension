@@ -198,5 +198,23 @@
 	},
 	"off": {
 		"message": "כבוי"
+	},
+	"links": {
+		"message": "עזרה וקישורים"
+	},
+	"invalidSite": {
+		"message": "יש להזין אתר כמו example.com."
+	},
+	"storageError": {
+		"message": "לא ניתן לגשת להגדרות. נסו שוב."
+	},
+	"regular": {
+		"message": "רגיל"
+	},
+	"bold": {
+		"message": "מודגש"
+	},
+	"italic": {
+		"message": "נטוי"
 	}
 }

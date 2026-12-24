@@ -198,5 +198,23 @@
 	},
 	"off": {
 		"message": "I ffwrdd"
+	},
+	"links": {
+		"message": "Cymorth a dolenni"
+	},
+	"invalidSite": {
+		"message": "Rhowch wefan fel example.com."
+	},
+	"storageError": {
+		"message": "Methu cael mynediad at y gosodiadau. Rhowch gynnig arall arni."
+	},
+	"regular": {
+		"message": "Arferol"
+	},
+	"bold": {
+		"message": "Trwm"
+	},
+	"italic": {
+		"message": "Italig"
 	}
 }

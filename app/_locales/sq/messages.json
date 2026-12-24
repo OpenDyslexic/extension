@@ -198,5 +198,23 @@
 	},
 	"off": {
 		"message": "Joaktiv"
+	},
+	"links": {
+		"message": "Ndihmë dhe lidhje"
+	},
+	"invalidSite": {
+		"message": "Shkruani një faqe si example.com."
+	},
+	"storageError": {
+		"message": "Cilësimet nuk janë të disponueshme. Provoni përsëri."
+	},
+	"regular": {
+		"message": "Normal"
+	},
+	"bold": {
+		"message": "I trashë"
+	},
+	"italic": {
+		"message": "I pjerrët"
 	}
 }

@@ -198,5 +198,23 @@
 	},
 	"off": {
 		"message": "Pois"
+	},
+	"links": {
+		"message": "Ohje ja linkit"
+	},
+	"invalidSite": {
+		"message": "Kirjoita sivusto, kuten example.com."
+	},
+	"storageError": {
+		"message": "Asetuksia ei voitu käyttää. Yritä uudelleen."
+	},
+	"regular": {
+		"message": "Normaali"
+	},
+	"bold": {
+		"message": "Lihavoitu"
+	},
+	"italic": {
+		"message": "Kursiivi"
 	}
 }

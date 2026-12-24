@@ -28,14 +28,14 @@ jobs:
       - name: Run tests
         run: npm test
 
-      - name: Build Chrome
-        run: npm run chrome
+      - name: Build all four browser packages
+        run: npm run package
 
-      - name: Build Firefox
-        run: npm run firefox
+      - name: Install browser engines
+        run: npx playwright install --with-deps chromium firefox webkit
 
-      - name: Build Edge
-        run: npm run edge
+      - name: Test browser behavior and accessibility
+        run: npm run test:browser
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4

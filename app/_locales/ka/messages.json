@@ -198,5 +198,23 @@
 	},
 	"off": {
 		"message": "გამორთული"
+	},
+	"links": {
+		"message": "დახმარება და ბმულები"
+	},
+	"invalidSite": {
+		"message": "შეიყვანეთ საიტი, მაგალითად example.com."
+	},
+	"storageError": {
+		"message": "პარამეტრები მიუწვდომელია. სცადეთ ხელახლა."
+	},
+	"regular": {
+		"message": "ჩვეულებრივი"
+	},
+	"bold": {
+		"message": "მუქი"
+	},
+	"italic": {
+		"message": "დახრილი"
 	}
 }

@@ -198,5 +198,23 @@
 	},
 	"off": {
 		"message": "Изкл."
+	},
+	"links": {
+		"message": "Помощ и връзки"
+	},
+	"invalidSite": {
+		"message": "Въведете сайт като example.com."
+	},
+	"storageError": {
+		"message": "Настройките са недостъпни. Опитайте отново."
+	},
+	"regular": {
+		"message": "Нормален"
+	},
+	"bold": {
+		"message": "Получер"
+	},
+	"italic": {
+		"message": "Курсив"
 	}
 }

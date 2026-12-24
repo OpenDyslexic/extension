@@ -198,5 +198,23 @@
 	},
 	"off": {
 		"message": "꺼짐"
+	},
+	"links": {
+		"message": "도움말 및 링크"
+	},
+	"invalidSite": {
+		"message": "example.com과 같은 사이트를 입력하세요."
+	},
+	"storageError": {
+		"message": "설정에 액세스할 수 없습니다. 다시 시도하세요."
+	},
+	"regular": {
+		"message": "보통"
+	},
+	"bold": {
+		"message": "굵게"
+	},
+	"italic": {
+		"message": "기울임꼴"
 	}
 }

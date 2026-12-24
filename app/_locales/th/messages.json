@@ -198,5 +198,23 @@
 	},
 	"off": {
 		"message": "ปิด"
+	},
+	"links": {
+		"message": "ความช่วยเหลือและลิงก์"
+	},
+	"invalidSite": {
+		"message": "ป้อนเว็บไซต์ เช่น example.com"
+	},
+	"storageError": {
+		"message": "เข้าถึงการตั้งค่าไม่ได้ โปรดลองอีกครั้ง"
+	},
+	"regular": {
+		"message": "ปกติ"
+	},
+	"bold": {
+		"message": "ตัวหนา"
+	},
+	"italic": {
+		"message": "ตัวเอียง"
 	}
 }

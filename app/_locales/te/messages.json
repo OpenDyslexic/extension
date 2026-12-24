@@ -198,5 +198,23 @@
 	},
 	"off": {
 		"message": "ఆఫ్"
+	},
+	"links": {
+		"message": "సహాయం మరియు లింక్‌లు"
+	},
+	"invalidSite": {
+		"message": "example.com వంటి వెబ్‌సైట్‌ను నమోదు చేయండి."
+	},
+	"storageError": {
+		"message": "సెట్టింగ్‌లను యాక్సెస్ చేయలేకపోయాము. మళ్లీ ప్రయత్నించండి."
+	},
+	"regular": {
+		"message": "సాధారణం"
+	},
+	"bold": {
+		"message": "బోల్డ్"
+	},
+	"italic": {
+		"message": "వాలు"
 	}
 }

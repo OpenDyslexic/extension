@@ -3,23 +3,16 @@ const CopyPlugin = require('copy-webpack-plugin');
 const ZipPlugin = require('zip-webpack-plugin');
 const { VueLoaderPlugin } = require('vue-loader');
 
-const manifestLocation = getManifestLocation(process.env.browser);
+const browser = process.env.browser || 'chrome';
+const manifestLocation = browser + '-manifest.json';
+const output = path.resolve(__dirname, 'dist', browser);
 const manifest = require(`./config/${manifestLocation}`);
 const versionNumber = manifest.version.split('.').join('-');
 
-function getManifestLocation(browser) {
-	switch (browser) {
-		case 'firefox':
-			return 'firefox-manifest.json';
-		case 'edge':
-			return 'edge-manifest.json';
-		default:
-			return 'chrome-manifest.json';
-	}
-}
-
 module.exports = {
 	mode: 'production',
+	node: { global: false },
+	output: { path: output, clean: true },
 	context: path.resolve(__dirname, 'app'),
 	entry: {
 		'background': {
@@ -46,26 +39,6 @@ module.exports = {
 				test: /\.css$/,
 				resourceQuery: /raw/,
 				type: 'asset/source'
-			},
-			{
-				test: /\.css$/,
-				resourceQuery: { not: [/raw/] },
-				use: [
-					'style-loader',
-					'css-loader',
-
-					{
-						loader: 'postcss-loader',
-						options: {
-							postcssOptions: {
-								config: path.resolve(
-									__dirname,
-									'./postcss.config.js'
-								)
-							}
-						}
-					}
-				]
 			}
 		]
 	},
@@ -74,38 +47,43 @@ module.exports = {
 		new CopyPlugin({
 			patterns: [
 				{
-					context: path.resolve(__dirname, 'config'),
-
-					from: manifestLocation,
-					to: `${path.resolve(__dirname, 'dist')}/manifest.json`
+					from: path.resolve(__dirname, 'config', manifestLocation),
+					to: 'manifest.json'
+				},
+				{ from: 'assets/fonts', to: 'assets/fonts' },
+				{ from: 'assets/styles/app.css', to: 'assets/css/app.css' },
+				{
+					from: 'assets/images/icons/*.png',
+					to: 'assets/images/icons/[name][ext]'
 				},
 				{
-					from: './assets/fonts/',
-					to: path.resolve(__dirname, 'dist/assets/fonts/')
-				},
-
-				{
-					from: './assets/styles/',
-					to: path.resolve(__dirname, 'dist/assets/css/')
-				},
-				{
-					from: './_locales/',
-					to: path.resolve(__dirname, 'dist/_locales/')
-				},
-				{
-					from: './assets/images/',
-					to: path.resolve(__dirname, 'dist/assets/images/')
+					from: '_locales',
+					to: ({ absoluteFilename }) => {
+						const locale = path.basename(
+							path.dirname(absoluteFilename)
+						);
+						return (
+							'_locales/' +
+							locale.replace('-', '_') +
+							'/messages.json'
+						);
+					}
 				},
 				{
-					from: 'index.html',
-					to: path.resolve(__dirname, 'dist/')
-				}
+					from: '_locales/zh/messages.json',
+					to: '_locales/zh_CN/messages.json'
+				},
+				{
+					from: '_locales/pt/messages.json',
+					to: '_locales/pt_BR/messages.json'
+				},
+				{ from: 'index.html', to: 'index.html' }
 			]
 		}),
 
 		new ZipPlugin({
-			path: `../build/${process.env.browser}/${versionNumber}/`,
-			filename: `opendyslexic-${process.env.browser}-${versionNumber}.zip`,
+			path: `../../build/${browser}/${versionNumber}/`,
+			filename: `opendyslexic-${browser}-${versionNumber}.zip`,
 			include: [
 				/\.js$/,
 				/\.json$/,

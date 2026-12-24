@@ -198,5 +198,23 @@
 	},
 	"off": {
 		"message": "Izklopljeno"
+	},
+	"links": {
+		"message": "Pomoč in povezave"
+	},
+	"invalidSite": {
+		"message": "Vnesite spletno mesto, na primer example.com."
+	},
+	"storageError": {
+		"message": "Dostop do nastavitev ni mogoč. Poskusite znova."
+	},
+	"regular": {
+		"message": "Navadno"
+	},
+	"bold": {
+		"message": "Krepko"
+	},
+	"italic": {
+		"message": "Ležeče"
 	}
 }

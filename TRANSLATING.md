@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://wwww.opendyslexic.org" target="_blank" rel="noopener noreferrer">
+  <a href="https://opendyslexic.org" target="_blank" rel="noopener noreferrer">
     <img width="750" src="./app/assets/images/readme.png" alt="OpenDyslexic logo">
   </a>
 </p>
@@ -9,6 +9,8 @@
 All user-facing text lives in `app/_locales/<locale>/messages.json`. English (`app/_locales/en/messages.json`) is the source of truth — every other locale is a translation of it.
 
 Translations are contributed by hand (or with the help of an LLM, using the prompt below). There is no automated translation script.
+
+Use short, natural labels for the three style choices (`regular`, `bold` and `italic`). The words `on` and `off` describe a switch. The build maps `pt-PT` to `pt_PT`, copies `pt` to `pt_BR` and copies `zh` to `zh_CN`. Edit `zh_TW` for Traditional Chinese.
 
 ## 🗂️ How the files work
 

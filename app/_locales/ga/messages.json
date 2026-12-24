@@ -198,5 +198,23 @@
 	},
 	"off": {
 		"message": "As"
+	},
+	"links": {
+		"message": "Cabhair agus naisc"
+	},
+	"invalidSite": {
+		"message": "Cuir isteach suíomh mar example.com."
+	},
+	"storageError": {
+		"message": "Ní féidir na socruithe a rochtain. Bain triail eile as."
+	},
+	"regular": {
+		"message": "Gnáth"
+	},
+	"bold": {
+		"message": "Trom"
+	},
+	"italic": {
+		"message": "Iodálach"
 	}
 }

@@ -198,5 +198,23 @@
 	},
 	"off": {
 		"message": "बंद"
+	},
+	"links": {
+		"message": "सहायता और लिंक"
+	},
+	"invalidSite": {
+		"message": "example.com जैसी वेबसाइट दर्ज करें।"
+	},
+	"storageError": {
+		"message": "सेटिंग ऐक्सेस नहीं हो सकीं। फिर कोशिश करें।"
+	},
+	"regular": {
+		"message": "सामान्य"
+	},
+	"bold": {
+		"message": "बोल्ड"
+	},
+	"italic": {
+		"message": "इटैलिक"
 	}
 }

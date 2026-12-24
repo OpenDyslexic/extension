@@ -198,5 +198,23 @@
 	},
 	"off": {
 		"message": "ഓഫ്"
+	},
+	"links": {
+		"message": "സഹായവും ലിങ്കുകളും"
+	},
+	"invalidSite": {
+		"message": "example.com പോലുള്ള ഒരു സൈറ്റ് നൽകുക."
+	},
+	"storageError": {
+		"message": "ക്രമീകരണങ്ങൾ ലഭ്യമല്ല. വീണ്ടും ശ്രമിക്കുക."
+	},
+	"regular": {
+		"message": "സാധാരണ"
+	},
+	"bold": {
+		"message": "കട്ടിയുള്ളത്"
+	},
+	"italic": {
+		"message": "ചരിഞ്ഞത്"
 	}
 }

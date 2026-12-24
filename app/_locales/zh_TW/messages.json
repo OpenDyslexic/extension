@@ -1,0 +1,220 @@
+{
+	"appNameEdge": {
+		"message": "適用於 Edge 的 OpenDyslexic",
+		"description": "Format pages using the OpenDyslexic font and low contrast help."
+	},
+	"appNameFirefox": {
+		"message": "適用於 Firefox 的 OpenDyslexic",
+		"description": "Format pages using the OpenDyslexic font and low contrast help."
+	},
+	"appName": {
+		"message": "適用於 Chrome 的 OpenDyslexic",
+		"description": "Format pages using the OpenDyslexic font and low contrast help."
+	},
+	"appTitle": {
+		"message": "OpenDyslexic",
+		"description": "Format pages using the OpenDyslexic font and low contrast help."
+	},
+	"appDescription": {
+		"message": "使用 OpenDyslexic 字型顯示網頁文字",
+		"description": "Format pages using the OpenDyslexic font and low contrast help"
+	},
+	"feature_specialized_font_options": {
+		"message": "字型選項"
+	},
+	"options": {
+		"message": "選項"
+	},
+	"settings": {
+		"message": "設定"
+	},
+	"selectedFontLabel": {
+		"message": "選擇要使用的字型。"
+	},
+	"enableFontLabel": {
+		"message": "啟用"
+	},
+	"googleDocsLabel": {
+		"message": "Google 文件"
+	},
+	"googleDocsTooltip": {
+		"message": "啟用完整的 Google Docs 支援。"
+	},
+	"fontColorSetting": {
+		"message": "顏色"
+	},
+	"fontColorLabel": {
+		"message": "字型"
+	},
+	"fontColorTooltip": {
+		"message": "變更字型顏色。"
+	},
+	"backgroundColorLabel": {
+		"message": "背景"
+	},
+	"backgroundColorTooltip": {
+		"message": "改變背景顏色。"
+	},
+	"personalSetting": {
+		"message": "個人的"
+	},
+	"socialSetting": {
+		"message": "社會的"
+	},
+	"codeSetting": {
+		"message": "原始碼"
+	},
+	"followDyslexic": {
+		"message": "關注 OpenDyslexic"
+	},
+	"weAreOnGithub": {
+		"message": "我們在 Github 上"
+	},
+	"followDyslexicToolTip": {
+		"message": "在 X 上關注 OpenDyslexic"
+	},
+	"followAbbie": {
+		"message": "支援 OpenDyslexic"
+	},
+	"comingSoon": {
+		"message": "即將推出"
+	},
+	"followAbbieToolTip": {
+		"message": "支援 OpenDyslexic 的創建者。"
+	},
+	"followRobertJames": {
+		"message": "關注 Robert James"
+	},
+	"followRobertJamesToolTip": {
+		"message": "由 Robert James Gabriel 維護"
+	},
+	"whatsNew": {
+		"message": "最新動態"
+	},
+	"bugs": {
+		"message": "在 Discord 上回報問題"
+	},
+	"created_by": {
+		"message": "OpenDyslexic 由 Abbie Gonzalez 創作"
+	},
+	"firefox": {
+		"message": "Firefox 版本"
+	},
+	"downloadOnFirefox": {
+		"message": "可在 Firefox 上使用"
+	},
+	"firefoxText": {
+		"message": "使用 Firefox？立即下載。"
+	},
+	"title_fonts": {
+		"message": "字型"
+	},
+	"supportlSetting": {
+		"message": "支援"
+	},
+	"featureTint": {
+		"message": "啟用覆蓋"
+	},
+	"supportToolTipTwo": {
+		"message": "有問題？請聯絡支援人員。"
+	},
+	"reviews": {
+		"message": "評論"
+	},
+	"review": {
+		"message": "審查"
+	},
+	"style": {
+		"message": "樣式"
+	},
+	"supportToolTip": {
+		"message": "為此擴充功能評分"
+	},
+	"websiteLabel": {
+		"message": "網站"
+	},
+	"websiteTooltip": {
+		"message": "支援網站。"
+	},
+	"saved": {
+		"message": "設定已套用"
+	},
+	"toggleExtension": {
+		"message": "開啟或關閉 OpenDyslexic",
+		"description": "Aria-label for the master enable/disable toggle in the popup"
+	},
+	"change_font_to_x": {
+		"message": "將字型變更為 $FONT$",
+		"description": "Aria-label and tooltip for each font selector button. $FONT$ is the human-readable font title.",
+		"placeholders": {
+			"font": {
+				"content": "$1",
+				"example": "OpenDyslexic Bold"
+			}
+		}
+	},
+	"excludedSites": {
+		"message": "排除的網站",
+		"description": "Heading for the list of websites where the font is not applied"
+	},
+	"sitePlaceholder": {
+		"message": "example.com",
+		"description": "Placeholder for the excluded site input"
+	},
+	"addSite": {
+		"message": "新增",
+		"description": "Button that adds the typed website to the excluded list"
+	},
+	"noExcludedSites": {
+		"message": "尚未排除任何網站。",
+		"description": "Shown when the excluded site list is empty"
+	},
+	"excludeLimitReached": {
+		"message": "最多可排除 5 個網站。",
+		"description": "Shown when the user tries to exceed the excluded site limit"
+	},
+	"siteAlreadyExcluded": {
+		"message": "該網站已被排除。",
+		"description": "Shown when the typed site is already on the excluded list"
+	},
+	"remove_site_x": {
+		"message": "移除 $SITE$",
+		"description": "Aria-label and tooltip for the button removing an excluded site. $SITE$ is the hostname.",
+		"placeholders": {
+			"site": {
+				"content": "$1",
+				"example": "example.com"
+			}
+		}
+	},
+	"helperbird": {
+		"message": "了解 Helperbird"
+	},
+	"OpenDyslexic": {
+		"message": "了解 OpenDyslexic"
+	},
+	"on": {
+		"message": "開啟"
+	},
+	"off": {
+		"message": "關閉"
+	},
+	"links": {
+		"message": "說明與連結"
+	},
+	"invalidSite": {
+		"message": "請輸入網站，例如 example.com。"
+	},
+	"storageError": {
+		"message": "無法存取設定，請重試。"
+	},
+	"regular": {
+		"message": "一般"
+	},
+	"bold": {
+		"message": "粗體"
+	},
+	"italic": {
+		"message": "斜體"
+	}
+}

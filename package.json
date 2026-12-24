@@ -1,8 +1,8 @@
 {
 	"name": "opendyslexic-for-chrome",
-	"description": "Format pages using the OpenDyslexic font and low contrast help.",
+	"description": "Read websites in OpenDyslexic and choose which sites keep their own fonts.",
 	"author": "Robert James Gabriel ",
-	"license": "ISC",
+	"license": "MIT",
 	"contributors": [
 		{
 			"name": "Abbie Gonzalez",
@@ -15,41 +15,45 @@
 	],
 	"scripts": {
 		"format": "prettier --ignore-path ./config/.prettierignore --write .",
-		"package": "npm run clean && npm run chrome && npm run firefox && npm run edge",
+		"package": "npm run icons && npm run chrome && npm run edge && npm run firefox && npm run safari",
 		"chrome": "browser=chrome webpack",
 		"edge": "browser=edge webpack",
 		"firefox": "browser=firefox webpack",
 		"clean": "rm -rf ./dist && rm -rf ./build",
 		"test": "node --experimental-vm-modules ./node_modules/.bin/jest",
-		"build": "npm run clean && npm run chrome"
+		"build": "npm run package",
+		"safari": "browser=safari webpack",
+		"safari:app": "npm run safari && node scripts/safari.js",
+		"bump": "node scripts/bump.js && npm run package && node scripts/safari.js --if-available",
+		"test:browser": "playwright test",
+		"icons": "node scripts/icons.js"
 	},
 	"devDependencies": {
+		"@playwright/test": "^1.66.1",
+		"@resvg/resvg-js": "^2.6.2",
 		"@swc/jest": "^0.2.39",
-		"@tailwindcss/postcss": "^4.3.3",
+		"axe-core": "^4.14.1",
 		"copy-webpack-plugin": "^14.0.0",
-		"css-loader": "^7.1.4",
 		"jest": "^30.4.2",
 		"jest-environment-jsdom": "^30.4.1",
-		"postcss": "^8.5.25",
-		"postcss-loader": "^8.2.1",
+		"pngjs": "^7.0.0",
 		"prettier": "^3.9.6",
-		"style-loader": "^4.0.0",
-		"tailwindcss": "^4.3.3",
 		"vue-loader": "^17.2.2",
 		"webpack": "^5.109.2",
 		"webpack-cli": "^7.2.2",
 		"zip-webpack-plugin": "^4.0.1"
 	},
 	"dependencies": {
-		"daisyui": "^5.7.7",
 		"vue": "^3.5.40"
 	},
 	"overrides": {
 		"brace-expansion": "^5.0.8",
 		"test-exclude": "^7.0.1",
-		"glob": "^13.0.6"
+		"glob": "^15.0.10",
+		"minimatch": "^11.0.22",
+		"parse5": "^8.1.1"
 	},
 	"engines": {
-		"node": ">=22.11.0"
+		"node": ">=22.13.0"
 	}
 }

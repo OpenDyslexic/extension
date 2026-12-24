@@ -198,5 +198,23 @@
 	},
 	"off": {
 		"message": "Désactivé"
+	},
+	"links": {
+		"message": "Aide et liens"
+	},
+	"invalidSite": {
+		"message": "Saisissez un site comme example.com."
+	},
+	"storageError": {
+		"message": "Impossible d’accéder aux paramètres. Réessayez."
+	},
+	"regular": {
+		"message": "Normal"
+	},
+	"bold": {
+		"message": "Gras"
+	},
+	"italic": {
+		"message": "Italique"
 	}
 }

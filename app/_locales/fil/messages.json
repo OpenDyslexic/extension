@@ -198,5 +198,23 @@
 	},
 	"off": {
 		"message": "Naka-off"
+	},
+	"links": {
+		"message": "Tulong at mga link"
+	},
+	"invalidSite": {
+		"message": "Maglagay ng website gaya ng example.com."
+	},
+	"storageError": {
+		"message": "Hindi ma-access ang mga setting. Subukan ulit."
+	},
+	"regular": {
+		"message": "Normal"
+	},
+	"bold": {
+		"message": "Makapal"
+	},
+	"italic": {
+		"message": "Pahilis"
 	}
 }

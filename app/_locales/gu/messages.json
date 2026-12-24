@@ -198,5 +198,23 @@
 	},
 	"off": {
 		"message": "બંધ"
+	},
+	"links": {
+		"message": "મદદ અને લિંક્સ"
+	},
+	"invalidSite": {
+		"message": "example.com જેવી વેબસાઇટ દાખલ કરો."
+	},
+	"storageError": {
+		"message": "સેટિંગ્સ ઍક્સેસ કરી શકાઈ નથી. ફરી પ્રયાસ કરો."
+	},
+	"regular": {
+		"message": "સામાન્ય"
+	},
+	"bold": {
+		"message": "ઘાટા"
+	},
+	"italic": {
+		"message": "ત્રાંસા"
 	}
 }

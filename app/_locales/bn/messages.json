@@ -198,5 +198,23 @@
 	},
 	"off": {
 		"message": "বন্ধ"
+	},
+	"links": {
+		"message": "সহায়তা ও লিঙ্ক"
+	},
+	"invalidSite": {
+		"message": "example.com এর মতো একটি সাইট লিখুন।"
+	},
+	"storageError": {
+		"message": "সেটিংস অ্যাক্সেস করা যায়নি। আবার চেষ্টা করুন।"
+	},
+	"regular": {
+		"message": "সাধারণ"
+	},
+	"bold": {
+		"message": "গাঢ়"
+	},
+	"italic": {
+		"message": "বাঁকা"
 	}
 }

@@ -198,5 +198,23 @@
 	},
 	"off": {
 		"message": "Isključeno"
+	},
+	"links": {
+		"message": "Pomoć i poveznice"
+	},
+	"invalidSite": {
+		"message": "Unesite web-mjesto poput example.com."
+	},
+	"storageError": {
+		"message": "Postavke nisu dostupne. Pokušajte ponovno."
+	},
+	"regular": {
+		"message": "Obično"
+	},
+	"bold": {
+		"message": "Podebljano"
+	},
+	"italic": {
+		"message": "Kurziv"
 	}
 }

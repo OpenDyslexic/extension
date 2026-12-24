@@ -198,5 +198,23 @@
 	},
 	"off": {
 		"message": "Imezimwa"
+	},
+	"links": {
+		"message": "Usaidizi na viungo"
+	},
+	"invalidSite": {
+		"message": "Weka tovuti kama example.com."
+	},
+	"storageError": {
+		"message": "Imeshindikana kufikia mipangilio. Jaribu tena."
+	},
+	"regular": {
+		"message": "Kawaida"
+	},
+	"bold": {
+		"message": "Kolezo"
+	},
+	"italic": {
+		"message": "Italiki"
 	}
 }

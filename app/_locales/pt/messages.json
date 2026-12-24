@@ -198,5 +198,23 @@
 	},
 	"off": {
 		"message": "Desativado"
+	},
+	"links": {
+		"message": "Ajuda e links"
+	},
+	"invalidSite": {
+		"message": "Digite um site como example.com."
+	},
+	"storageError": {
+		"message": "Não foi possível acessar as configurações. Tente novamente."
+	},
+	"regular": {
+		"message": "Normal"
+	},
+	"bold": {
+		"message": "Negrito"
+	},
+	"italic": {
+		"message": "Itálico"
 	}
 }

@@ -198,5 +198,23 @@
 	},
 	"off": {
 		"message": "Izslēgts"
+	},
+	"links": {
+		"message": "Palīdzība un saites"
+	},
+	"invalidSite": {
+		"message": "Ievadiet vietni, piemēram, example.com."
+	},
+	"storageError": {
+		"message": "Nevar piekļūt iestatījumiem. Mēģiniet vēlreiz."
+	},
+	"regular": {
+		"message": "Parasts"
+	},
+	"bold": {
+		"message": "Trekns"
+	},
+	"italic": {
+		"message": "Slīpraksts"
 	}
 }

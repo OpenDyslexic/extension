@@ -198,5 +198,23 @@
 	},
 	"off": {
 		"message": "बंद"
+	},
+	"links": {
+		"message": "मदत आणि दुवे"
+	},
+	"invalidSite": {
+		"message": "example.com सारखी वेबसाइट प्रविष्ट करा."
+	},
+	"storageError": {
+		"message": "सेटिंग्जमध्ये प्रवेश करता आला नाही. पुन्हा प्रयत्न करा."
+	},
+	"regular": {
+		"message": "सामान्य"
+	},
+	"bold": {
+		"message": "ठळक"
+	},
+	"italic": {
+		"message": "तिरपे"
 	}
 }

@@ -198,5 +198,23 @@
 	},
 	"off": {
 		"message": "Aus"
+	},
+	"links": {
+		"message": "Hilfe und Links"
+	},
+	"invalidSite": {
+		"message": "Gib eine Website wie example.com ein."
+	},
+	"storageError": {
+		"message": "Zugriff auf Einstellungen fehlgeschlagen. Versuche es erneut."
+	},
+	"regular": {
+		"message": "Normal"
+	},
+	"bold": {
+		"message": "Fett"
+	},
+	"italic": {
+		"message": "Kursiv"
 	}
 }

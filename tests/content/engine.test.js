@@ -1,257 +1,132 @@
-const FONT_ID = 'opendyslexic-font-styles';
-const BODY_CLASS_PREFIX = 'opendyslexic-font-';
+const style = () => document.getElementById('opendyslexic-font-styles');
+let changed;
+function set(values, area = 'local') {
+	const updates = Object.fromEntries(
+		Object.entries(values).map(([key, newValue]) => [key, { newValue }])
+	);
+	changed(updates, area);
+}
 
-let messageListener;
-let storageCallback;
+async function start(initial = {}) {
+	chrome.storage.local.get.mockResolvedValueOnce(initial);
+	jest.isolateModules(() => require('../../app/scripts/content/engine'));
+	changed = chrome.storage.onChanged.addListener.mock.calls[0][0];
+	await Promise.resolve();
+}
 
 beforeEach(() => {
-	document.head.innerHTML = '';
-	document.body.className = '';
 	jest.clearAllMocks();
-
-	chrome.runtime.onMessage.addListener.mockImplementation((listener) => {
-		messageListener = listener;
-	});
-
-	chrome.storage.local.get.mockImplementation((keys, callback) => {
-		if (callback) callback({ enabled: false, font: 'regular' });
-		return Promise.resolve({ enabled: false, font: 'regular' });
-	});
-
-	jest.isolateModules(() => {
-		require('../../app/scripts/content/engine');
-	});
+	document.body.className = 'site';
+	document.body.innerHTML = '<p>Example</p>';
+});
+afterEach(() => {
+	set({ enabled: false });
+	document.head.innerHTML = '';
 });
 
-describe('engine initialization', () => {
-	it('loads initial settings from storage', () => {
-		expect(chrome.storage.local.get).toHaveBeenCalledWith(
-			['enabled', 'font', 'excludedSites'],
-			expect.any(Function)
-		);
-	});
-
-	it('registers a message listener', () => {
-		expect(chrome.runtime.onMessage.addListener).toHaveBeenCalled();
-	});
+it('reads all three settings and defaults to disabled', async () => {
+	await start();
+	expect(chrome.storage.local.get).toHaveBeenCalledWith([
+		'enabled',
+		'font',
+		'excludedSites'
+	]);
+	expect(style()).toBeNull();
+	expect(document.body.className).toBe('site');
 });
 
-describe('font application via messages', () => {
-	it('applies font when receiving openDyslexicIsOn message with enabled true', () => {
-		messageListener({
-			type: 'openDyslexicIsOn',
-			enabled: true,
-			font: 'regular'
-		});
-
-		expect(document.getElementById(FONT_ID)).not.toBeNull();
-		expect(
-			document.body.classList.contains(`${BODY_CLASS_PREFIX}regular`)
-		).toBe(true);
-	});
-
-	it('applies bold font class when font is bold', () => {
-		messageListener({
-			type: 'updateFont',
-			enabled: true,
-			font: 'bold'
-		});
-
-		expect(
-			document.body.classList.contains(`${BODY_CLASS_PREFIX}bold`)
-		).toBe(true);
-	});
-
-	it('applies italic font class when font is italic', () => {
-		messageListener({
-			type: 'updateFont',
-			enabled: true,
-			font: 'italic'
-		});
-
-		expect(
-			document.body.classList.contains(`${BODY_CLASS_PREFIX}italic`)
-		).toBe(true);
-	});
-
-	it('removes font when receiving message with enabled false', () => {
-		messageListener({
-			type: 'openDyslexicIsOn',
-			enabled: true,
-			font: 'regular'
-		});
-
-		expect(document.getElementById(FONT_ID)).not.toBeNull();
-
-		messageListener({
-			type: 'openDyslexicIsOn',
-			enabled: false,
-			font: 'regular'
-		});
-
-		expect(document.getElementById(FONT_ID)).toBeNull();
-		expect(
-			document.body.classList.contains(`${BODY_CLASS_PREFIX}regular`)
-		).toBe(false);
-	});
-
-	it('removes old body classes before adding new one', () => {
-		messageListener({
-			type: 'updateFont',
-			enabled: true,
-			font: 'regular'
-		});
-
-		expect(
-			document.body.classList.contains(`${BODY_CLASS_PREFIX}regular`)
-		).toBe(true);
-
-		messageListener({
-			type: 'updateFont',
-			enabled: true,
-			font: 'bold'
-		});
-
-		expect(
-			document.body.classList.contains(`${BODY_CLASS_PREFIX}regular`)
-		).toBe(false);
-		expect(
-			document.body.classList.contains(`${BODY_CLASS_PREFIX}bold`)
-		).toBe(true);
-	});
-
-	it('defaults to regular when no font specified', () => {
-		messageListener({
-			type: 'openDyslexicIsOn',
-			enabled: true
-		});
-
-		expect(
-			document.body.classList.contains(`${BODY_CLASS_PREFIX}regular`)
-		).toBe(true);
-	});
-
-	it('ignores unknown message types', () => {
-		messageListener({
-			type: 'unknownType',
-			enabled: true,
-			font: 'regular'
-		});
-
-		expect(document.getElementById(FONT_ID)).toBeNull();
-	});
+it.each([
+	['regular', 'regular'],
+	['italic', 'italic'],
+	['bold', 'bold'],
+	['unexpected value', 'regular'],
+	[null, 'regular']
+])('validates mode %s on startup', async (font, expected) => {
+	await start({ enabled: true, font });
+	expect(document.body.className).toBe('site opendyslexic-font-' + expected);
+	expect(style().tagName).toBe('STYLE');
 });
 
-describe('style tag management', () => {
-	it('creates style tag with correct ID', () => {
-		messageListener({
-			type: 'openDyslexicIsOn',
-			enabled: true,
-			font: 'regular'
-		});
-
-		const styleTag = document.getElementById(FONT_ID);
-		expect(styleTag).not.toBeNull();
-		expect(styleTag.tagName).toBe('STYLE');
-	});
-
-	it('reuses existing style tag on reapply', () => {
-		messageListener({ type: 'updateFont', enabled: true, font: 'regular' });
-		messageListener({ type: 'updateFont', enabled: true, font: 'bold' });
-
-		const styleTags = document.querySelectorAll(`#${FONT_ID}`);
-		expect(styleTags.length).toBe(1);
-	});
-
-	it('removes style tag on disable', () => {
-		messageListener({
-			type: 'openDyslexicIsOn',
-			enabled: true,
-			font: 'regular'
-		});
-		messageListener({
-			type: 'openDyslexicIsOn',
-			enabled: false,
-			font: 'regular'
-		});
-
-		expect(document.getElementById(FONT_ID)).toBeNull();
-	});
+it('changes modes without accumulating styles or classes and disables cleanly', async () => {
+	await start();
+	set({ font: 'bold' });
+	expect(style()).toBeNull();
+	set({ enabled: true });
+	const original = style();
+	expect(document.body.classList.contains('opendyslexic-font-bold')).toBe(
+		true
+	);
+	set({ font: 'italic' });
+	expect(style()).toBe(original);
+	expect(document.body.className).toBe('site opendyslexic-font-italic');
+	set({ enabled: undefined });
+	expect(style()).toBeNull();
+	expect(document.body.className).toBe('site');
 });
 
-describe('excluded sites', () => {
-	// jsdom serves these tests from http://localhost
-	it('does not apply the font on an excluded host', () => {
-		messageListener({
-			type: 'updateExcludedSites',
-			excludedSites: ['localhost'],
-			enabled: true,
-			font: 'regular'
-		});
+it('respects exclusions at startup and after font or list changes', async () => {
+	await start({ enabled: true, excludedSites: ['localhost'] });
+	expect(style()).toBeNull();
+	set({ font: 'bold' });
+	expect(style()).toBeNull();
+	set({ excludedSites: ['other.net'] });
+	expect(document.body.classList.contains('opendyslexic-font-bold')).toBe(
+		true
+	);
+	set({ excludedSites: ['localhost'] });
+	expect(style()).toBeNull();
+	set({ excludedSites: undefined });
+	expect(style()).not.toBeNull();
+});
 
-		expect(document.getElementById(FONT_ID)).toBeNull();
-		expect(document.body.className).toBe('');
-	});
+it('#100 ignores unrelated, duplicate, and ineffective changes', async () => {
+	await start({ enabled: true });
+	const original = style().firstChild;
+	set({ enabled: false }, 'sync');
+	set({ other: 123 });
+	set({ enabled: true, font: 'regular', excludedSites: ['elsewhere.com'] });
+	expect(style().firstChild).toBe(original);
+	expect(chrome.runtime.getURL).toHaveBeenCalledTimes(1);
+});
 
-	it('applies the font when the host is not excluded', () => {
-		messageListener({
-			type: 'updateExcludedSites',
-			excludedSites: ['example.com'],
-			enabled: true,
-			font: 'regular'
-		});
+it('#91 handles all three private use ranges and restores the page when disabled', async () => {
+	const mark = '[data-opendyslexic-glyph]';
+	document.body.innerHTML =
+		'<i>\uE001</i><b>\u{F0001}</b><span>\u{10FFFD}</span><p>Normal</p>';
+	await start({ enabled: true });
+	expect(document.querySelectorAll(mark)).toHaveLength(3);
+	const span = document.querySelector('span');
+	span.textContent = 'plain';
+	await Promise.resolve();
+	expect(span.matches(mark)).toBe(false);
+	span.firstChild.data = '\uE002';
+	await Promise.resolve();
+	expect(span.matches(mark)).toBe(true);
+	set({ enabled: false });
+	span.append('new \uE000');
+	await Promise.resolve();
+	expect(document.querySelectorAll(mark)).toHaveLength(0);
+});
 
-		expect(document.getElementById(FONT_ID)).not.toBeNull();
-		expect(document.body.className).toBe(`${BODY_CLASS_PREFIX}regular`);
-	});
+it('does not remove page-owned styles or similar class names', async () => {
+	const site = document.createElement('style');
+	site.id = 'opendyslexic-font-styles';
+	document.head.appendChild(site);
+	document.body.classList.add('opendyslexic-font-site');
+	await start({ enabled: true });
+	set({ enabled: false });
+	expect(site.isConnected).toBe(true);
+	expect(document.body.classList.contains('opendyslexic-font-site')).toBe(
+		true
+	);
+});
 
-	it('removes an already applied font once the host is excluded', () => {
-		messageListener({
-			type: 'openDyslexicIsOn',
-			enabled: true,
-			font: 'bold'
-		});
-		expect(document.getElementById(FONT_ID)).not.toBeNull();
-
-		messageListener({
-			type: 'updateExcludedSites',
-			excludedSites: ['localhost'],
-			enabled: true,
-			font: 'bold'
-		});
-
-		expect(document.getElementById(FONT_ID)).toBeNull();
-	});
-
-	it('reapplies the font once the host is removed from the list', () => {
-		messageListener({
-			type: 'updateExcludedSites',
-			excludedSites: ['localhost'],
-			enabled: true,
-			font: 'regular'
-		});
-		expect(document.getElementById(FONT_ID)).toBeNull();
-
-		messageListener({
-			type: 'updateExcludedSites',
-			excludedSites: [],
-			enabled: true,
-			font: 'regular'
-		});
-
-		expect(document.getElementById(FONT_ID)).not.toBeNull();
-	});
-
-	it('keeps the exclusion in effect for later font changes', () => {
-		messageListener({
-			type: 'updateExcludedSites',
-			excludedSites: ['localhost'],
-			enabled: true,
-			font: 'regular'
-		});
-
-		messageListener({ type: 'updateFont', enabled: true, font: 'italic' });
-
-		expect(document.getElementById(FONT_ID)).toBeNull();
-	});
+it('supplies only the hostname on request even when the font is disabled', async () => {
+	await start();
+	const listener = chrome.runtime.onMessage.addListener.mock.calls[0][0];
+	const reply = jest.fn();
+	listener({ type: 'other' }, {}, reply);
+	expect(reply).not.toHaveBeenCalled();
+	listener({ type: 'currentHost' }, {}, reply);
+	expect(reply).toHaveBeenCalledWith('localhost');
 });

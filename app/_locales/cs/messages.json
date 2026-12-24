@@ -198,5 +198,23 @@
 	},
 	"off": {
 		"message": "Vypnuto"
+	},
+	"links": {
+		"message": "Nápověda a odkazy"
+	},
+	"invalidSite": {
+		"message": "Zadejte web, například example.com."
+	},
+	"storageError": {
+		"message": "Nastavení není dostupné. Zkuste to znovu."
+	},
+	"regular": {
+		"message": "Normální"
+	},
+	"bold": {
+		"message": "Tučné"
+	},
+	"italic": {
+		"message": "Kurzíva"
 	}
 }

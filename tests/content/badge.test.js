@@ -1,108 +1,54 @@
-import { update, on, off } from '../../app/scripts/content/badge';
+import { update } from '../../app/scripts/content/badge';
 
-beforeEach(() => {
-	jest.clearAllMocks();
-	chrome.runtime.lastError = null;
-});
+beforeEach(() => jest.clearAllMocks());
 
-describe('update', () => {
-	it('calls on() when state is true', () => {
-		update({ state: true });
-		expect(chrome.action.setBadgeBackgroundColor).toHaveBeenCalledWith(
-			{ color: '#34c759' },
-			expect.any(Function)
-		);
-		expect(chrome.action.setBadgeText).toHaveBeenCalledWith(
-			{ text: 'on' },
-			expect.any(Function)
-		);
-	});
-
-	it('calls off() when state is false', () => {
-		update({ state: false });
-		expect(chrome.action.setBadgeBackgroundColor).toHaveBeenCalledWith(
-			{ color: '#ff3c2f' },
-			expect.any(Function)
-		);
-		expect(chrome.action.setBadgeText).toHaveBeenCalledWith(
-			{ text: 'off' },
-			expect.any(Function)
-		);
-	});
-});
-
-describe('on', () => {
-	it('sets badge color to green', () => {
-		on();
-		expect(chrome.action.setBadgeBackgroundColor).toHaveBeenCalledWith(
-			{ color: '#34c759' },
-			expect.any(Function)
-		);
-	});
-
-	it('sets badge text to on', () => {
-		on();
-		expect(chrome.action.setBadgeText).toHaveBeenCalledWith(
-			{ text: 'on' },
-			expect.any(Function)
-		);
-	});
-});
-
-describe('off', () => {
-	it('sets badge color to red', () => {
-		off();
-		expect(chrome.action.setBadgeBackgroundColor).toHaveBeenCalledWith(
-			{ color: '#ff3c2f' },
-			expect.any(Function)
-		);
-	});
-
-	it('sets badge text to off', () => {
-		off();
-		expect(chrome.action.setBadgeText).toHaveBeenCalledWith(
-			{ text: 'off' },
-			expect.any(Function)
-		);
-	});
-});
-
-describe('error handling', () => {
-	it('logs error when setBadgeBackgroundColor fails', () => {
-		const consoleSpy = jest.spyOn(console, 'error').mockImplementation();
-		chrome.runtime.lastError = { message: 'test error' };
-
-		chrome.action.setBadgeBackgroundColor.mockImplementation(
-			(details, callback) => {
-				callback();
-			}
-		);
-
-		on();
-
-		expect(consoleSpy).toHaveBeenCalledWith(
-			'Badge color error:',
-			'test error'
-		);
-		consoleSpy.mockRestore();
-		chrome.runtime.lastError = null;
-	});
-
-	it('logs error when setBadgeText fails', () => {
-		const consoleSpy = jest.spyOn(console, 'error').mockImplementation();
-		chrome.runtime.lastError = { message: 'text error' };
-
-		chrome.action.setBadgeText.mockImplementation((details, callback) => {
-			callback();
+it.each([
+	[true, 'on', '#006143'],
+	[false, 'off', '#5b3340']
+])(
+	'pairs state %s with text and a toolbar title',
+	async (state, text, color) => {
+		await update({ state });
+		expect(chrome.action.setBadgeBackgroundColor).toHaveBeenCalledWith({
+			color
 		});
+		expect(chrome.action.setBadgeText).toHaveBeenCalledWith({ text });
+		expect(chrome.action.setTitle).toHaveBeenCalledWith({
+			title: 'OpenDyslexic · ' + text
+		});
+	}
+);
 
-		on();
-
-		expect(consoleSpy).toHaveBeenCalledWith(
-			'Badge text error:',
-			'text error'
-		);
-		consoleSpy.mockRestore();
-		chrome.runtime.lastError = null;
+it('keeps a long translated label in the title', async () => {
+	chrome.i18n.getMessage.mockReturnValueOnce('Activado');
+	await update({ state: true });
+	expect(chrome.action.setBadgeText).toHaveBeenCalledWith({ text: '✓' });
+	expect(chrome.action.setTitle).toHaveBeenCalledWith({
+		title: 'OpenDyslexic · Activado'
 	});
+});
+
+it('works with a browser namespace even without badge support', async () => {
+	global.browser = { action: { setTitle: jest.fn() }, i18n: chrome.i18n };
+	try {
+		let badge;
+		jest.isolateModules(() => {
+			badge = require('../../app/scripts/content/badge');
+		});
+		await badge.update({ state: false });
+		expect(browser.action.setTitle).toHaveBeenCalledWith({
+			title: 'OpenDyslexic · off'
+		});
+	} finally {
+		delete global.browser;
+	}
+});
+
+it('reports rejected badge calls without throwing', async () => {
+	const error = new Error('unsupported');
+	const log = jest.spyOn(console, 'error').mockImplementation(() => {});
+	chrome.action.setBadgeText.mockRejectedValueOnce(error);
+	await update({ state: true });
+	expect(log).toHaveBeenCalledWith(expect.any(String), error);
+	log.mockRestore();
 });

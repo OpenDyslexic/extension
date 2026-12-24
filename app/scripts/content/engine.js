@@ -1,82 +1,60 @@
-import opendyslexic from '@styles/core/opendyslexic.css?raw';
+import stylesheet from '@styles/core/opendyslexic.css?raw';
 import { isExcluded } from '@scripts/content/utils.js';
+import { protectGlyphs } from './glyphs';
+import { extension, watchSettings } from '@scripts/settings';
 
-let enabled = false;
-let currentFont = 'regular';
-let excludedSites = [];
+const PREFIX = 'opendyslexic-font-';
+let style;
+let mode = null;
+let stopProtecting;
 
-const FONT_ID = 'opendyslexic-font-styles';
-const BODY_CLASS_PREFIX = 'opendyslexic-font-';
+function render({ enabled, font, excludedSites }) {
+	const body = document.body;
+	if (!body || !document.head) return;
+	const active =
+		enabled === true && !isExcluded(location.hostname, excludedSites);
+	const next = active
+		? ['bold', 'italic'].includes(font)
+			? font
+			: 'regular'
+		: null;
+	if (mode === next) return;
 
-function injectCssInline(id, cssString) {
-	let styleTag = document.getElementById(id);
-	if (!styleTag) {
-		styleTag = document.createElement('style');
-		styleTag.id = id;
-		document.head.appendChild(styleTag);
-	}
-	styleTag.textContent = cssString;
-}
-
-function removeStyleTag(id) {
-	const elem = document.getElementById(id);
-	if (elem) {
-		elem.remove();
-	}
-}
-
-function removeBodyClasses() {
-	Array.from(document.body.classList)
-		.filter((className) => className.startsWith(BODY_CLASS_PREFIX))
-		.forEach((className) => document.body.classList.remove(className));
-}
-
-function applyFont(fontName) {
-	removeStyleTag(FONT_ID);
-
-	const protocol = chrome.runtime.getURL('');
-	const cssString = opendyslexic
-		.toString()
-		.replace(/{{\$browser_extension_protocol}}/g, protocol);
-
-	injectCssInline(FONT_ID, cssString);
-	removeBodyClasses();
-
-	const className = BODY_CLASS_PREFIX + fontName.toLowerCase();
-	document.body.classList.add(className);
-}
-
-function removeFont() {
-	removeStyleTag(FONT_ID);
-	removeBodyClasses();
-}
-
-function updateFontMode(mode, font) {
-	enabled = mode;
-	currentFont = font || 'regular';
-
-	if (enabled && !isExcluded(window.location.hostname, excludedSites)) {
-		applyFont(currentFont);
-	} else {
-		removeFont();
-	}
-}
-
-chrome.storage.local.get(['enabled', 'font', 'excludedSites'], (data) => {
-	excludedSites = data.excludedSites || [];
-	updateFontMode(data.enabled || false, data.font || 'regular');
-});
-
-chrome.runtime.onMessage.addListener((message) => {
-	if (message.type === 'updateExcludedSites') {
-		excludedSites = message.excludedSites || [];
+	if (mode) body.classList.remove(PREFIX + mode);
+	mode = next;
+	if (!mode) {
+		style?.remove();
+		stopProtecting?.();
+		style = stopProtecting = null;
+		return;
 	}
 
-	if (
-		message.type === 'openDyslexicIsOn' ||
-		message.type === 'updateFont' ||
-		message.type === 'updateExcludedSites'
-	) {
-		updateFontMode(message.enabled || false, message.font || 'regular');
+	if (!style) {
+		stopProtecting = protectGlyphs(body);
+		style = document.createElement('style');
+		style.id = 'opendyslexic-font-styles';
+		document.head.appendChild(style);
 	}
-});
+	// Leave the original text emphasis intact in regular mode.
+	const override =
+		mode === 'bold'
+			? 'font-weight: 700 !important;'
+			: mode === 'italic'
+				? 'font-style: italic !important;'
+				: '';
+	style.textContent = stylesheet
+		.replaceAll(
+			'{{$browser_extension_protocol}}',
+			extension.runtime.getURL('')
+		)
+		.replace('/* FONT_MODE */', override);
+	body.classList.add(PREFIX + mode);
+}
+
+// Docs calculates caret positions using its own font metrics (#24).
+if (location.hostname.replace(/\.$/, '') !== 'docs.google.com') {
+	watchSettings(['enabled', 'font', 'excludedSites'], render);
+	extension.runtime.onMessage.addListener((message, sender, respond) => {
+		if (message?.type === 'currentHost') respond(location.hostname);
+	});
+}

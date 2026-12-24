@@ -198,5 +198,23 @@
 	},
 	"off": {
 		"message": "Mati"
+	},
+	"links": {
+		"message": "Bantuan dan pautan"
+	},
+	"invalidSite": {
+		"message": "Masukkan laman web seperti example.com."
+	},
+	"storageError": {
+		"message": "Tidak dapat mengakses tetapan. Cuba lagi."
+	},
+	"regular": {
+		"message": "Biasa"
+	},
+	"bold": {
+		"message": "Tebal"
+	},
+	"italic": {
+		"message": "Condong"
 	}
 }

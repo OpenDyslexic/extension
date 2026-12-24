@@ -198,5 +198,23 @@
 	},
 	"off": {
 		"message": "Անջատված"
+	},
+	"links": {
+		"message": "Օգնություն և հղումներ"
+	},
+	"invalidSite": {
+		"message": "Մուտքագրեք կայք, օրինակ՝ example.com։"
+	},
+	"storageError": {
+		"message": "Կարգավորումներն անհասանելի են։ Կրկին փորձեք։"
+	},
+	"regular": {
+		"message": "Սովորական"
+	},
+	"bold": {
+		"message": "Թավ"
+	},
+	"italic": {
+		"message": "Շեղ"
 	}
 }
