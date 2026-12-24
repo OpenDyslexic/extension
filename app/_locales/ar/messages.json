@@ -4,7 +4,7 @@
 		"description": "Format pages using the OpenDyslexic font and low contrast help."
 	},
 	"appNameFirefox": {
-		"message": "OpenDyslexic لـ Firefox",
+		"message": "OpenDyslexic",
 		"description": "Format pages using the OpenDyslexic font and low contrast help."
 	},
 	"appName": {
@@ -12,7 +12,7 @@
 		"description": "Format pages using the OpenDyslexic font and low contrast help."
 	},
 	"appTitle": {
-		"message": "مفتوح ديسلكسيك",
+		"message": "OpenDyslexic",
 		"description": "Format pages using the OpenDyslexic font and low contrast help."
 	},
 	"appDescription": {
@@ -20,7 +20,7 @@
 		"description": "Format pages using the OpenDyslexic font and low contrast help"
 	},
 	"feature_specialized_font_options": {
-		"message": "خيارات الخط"
+		"message": "نمط الخط"
 	},
 	"options": {
 		"message": "خيارات"
@@ -32,13 +32,13 @@
 		"message": "الخط المحدد للاستخدام."
 	},
 	"enableFontLabel": {
-		"message": "يُمكَِن"
+		"message": "تفعيل"
 	},
 	"googleDocsLabel": {
 		"message": "مستندات جوجل"
 	},
 	"excludedBy": {
-		"message": "يشمل الاستثناء الخاص بـ $SITE$ هذا الموقع.",
+		"message": "مستثنى بقاعدة $SITE$.",
 		"description": "Explains why an excluded parent domain still covers Google Docs. $SITE$ is the parent domain.",
 		"placeholders": {
 			"site": {
@@ -69,13 +69,13 @@
 		"message": "اجتماعي"
 	},
 	"codeSetting": {
-		"message": "الكود المصدر"
+		"message": "الكود المصدري"
 	},
 	"followDyslexic": {
 		"message": "اتبع OpenDyslexic"
 	},
 	"weAreOnGithub": {
-		"message": "نحن على Github"
+		"message": "OpenDyslexic على GitHub"
 	},
 	"followDyslexicToolTip": {
 		"message": "تابع OpenDyslexic على X"
@@ -117,7 +117,7 @@
 		"message": "الخطوط"
 	},
 	"supportlSetting": {
-		"message": "يدعم"
+		"message": "الدعم"
 	},
 	"featureTint": {
 		"message": "تمكين التراكب"
@@ -144,7 +144,7 @@
 		"message": "موقع الدعم."
 	},
 	"saved": {
-		"message": "تم تطبيق الإعدادات"
+		"message": "تم حفظ الإعدادات"
 	},
 	"toggleExtension": {
 		"message": "تشغيل أو إيقاف OpenDyslexic",
@@ -177,7 +177,7 @@
 		"description": "Shown when the excluded site list is empty"
 	},
 	"excludeLimitReached": {
-		"message": "يمكنك استثناء ما يصل إلى 5 مواقع.",
+		"message": "أزل موقعًا لإضافة آخر.",
 		"description": "Shown when the user tries to exceed the excluded site limit"
 	},
 	"siteAlreadyExcluded": {
