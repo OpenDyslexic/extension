@@ -45,6 +45,21 @@ it('#75 preserves the Firefox identity and uses a nonpersistent event page', () 
 	expect(gecko.data_collection_permissions.required).toEqual(['none']);
 });
 
+it('keeps the Firefox add-on name identical in every locale for AMO validation', () => {
+	const directory = path.resolve(__dirname, '../app/_locales');
+	expect(manifests.firefox.name).toBe('__MSG_appNameFirefox__');
+	for (const locale of fs.readdirSync(directory, { withFileTypes: true })) {
+		if (!locale.isDirectory()) continue;
+		const messages = JSON.parse(
+			fs.readFileSync(path.join(directory, locale.name, 'messages.json'))
+		);
+		expect([locale.name, messages.appNameFirefox.message]).toEqual([
+			locale.name,
+			'OpenDyslexic'
+		]);
+	}
+});
+
 it.each(['chrome', 'edge', 'safari'])(
 	'%s declares a background worker',
 	(name) => {

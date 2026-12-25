@@ -75,9 +75,10 @@ Rules:
    - "OpenDyslexic" (and variants like "OpenDyslexic Bold")
    - "Helperbird"
    - "example.com"
-   The appName / appNameEdge / appNameFirefox values should keep the word
-   "OpenDyslexic" and translate only the surrounding words, e.g.
-   "OpenDyslexic for Chrome".
+   Keep appNameFirefox exactly "OpenDyslexic" in every locale. Adding a
+   browser name to a translation can cause Mozilla to reject the package.
+   For appName and appNameEdge, translate the surrounding words and keep
+   the product names unchanged.
 7. This is accessibility software. Prefer clear, plain, everyday wording over
    formal or technical phrasing. Several strings are screen-reader labels, so
    they must describe the action plainly.
